@@ -1,0 +1,3 @@
+# Local helper scripts - these run on Rittik's machine only.
+# They must never be published to either live website.
+*.ps1
