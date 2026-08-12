@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voyage Deck — LinkedIn Profile Analyser</title>
+<meta name="description" content="Voyage Deck is a free LinkedIn post analyser for maritime and shipping professionals. Upload your own LinkedIn analytics export to see how your posts actually perform, get a scored recommendation on whether your next post should be a carousel, image, text or video, and build image briefs from it. Everything runs inside your browser.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="NavGuide Solutions">
+<meta name="theme-color" content="#081826">
+<link rel="canonical" href="https://hrittickfoxglobal1956.github.io/voyage-deck/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Voyage Deck">
+<meta property="og:title" content="Voyage Deck - LinkedIn Post Analyser">
+<meta property="og:description" content="Upload your LinkedIn analytics export and get a clear read on your posts, a scored format decision for your next one, and ready-to-use image briefs. Your file is read inside your browser and is never uploaded anywhere.">
+<meta property="og:url" content="https://hrittickfoxglobal1956.github.io/voyage-deck/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Voyage Deck - LinkedIn Post Analyser">
+<meta name="twitter:description" content="Analyse your LinkedIn posts, decide the right format, build image briefs. Runs entirely in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2712%27%20fill%3D%27%23081826%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2718%27%20fill%3D%27none%27%20stroke%3D%27%2325C8B4%27%20stroke-width%3D%274%27%2F%3E%3Cpath%20d%3D%27M32%2014%20l6%2018%20-6%2018%20-6%20-18%20z%27%20fill%3D%27%23F2B33D%27%2F%3E%3C%2Fsvg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Voyage Deck","url":"https://hrittickfoxglobal1956.github.io/voyage-deck/","applicationCategory":"BusinessApplication","operatingSystem":"Any modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A LinkedIn post analyser for maritime and shipping professionals. Reads your own LinkedIn analytics export inside your browser, scores which post format to use next, and builds image briefs.","publisher":{"@type":"Organization","name":"NavGuide Solutions"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@62.5,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#081826; --deck:#0D2436; --panel:#11314A; --line:#1E4460;
+  --foam:#E8F2F6; --slate:#8FA8B8; --teal:#25C8B4; --amber:#F2B33D; --coral:#F0654E; --green:#4BC98A;
+  --mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+  --disp:'Saira','Arial Narrow',Impact,sans-serif;
+  --body:'Inter',system-ui,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sea);color:var(--foam);font-family:var(--body);font-size:14.5px;line-height:1.55;min-height:100vh}
+h1,h2,h3{font-family:var(--disp);font-stretch:62.5%;letter-spacing:.02em}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0D2436,#081826);position:sticky;top:0;z-index:50;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column}
+.brand b{font-family:var(--disp);font-size:19px;letter-spacing:.06em}
+.brand span{font-size:11px;color:var(--slate);font-family:var(--mono)}
+.route{display:flex;align-items:center;gap:0;margin-left:auto;flex-wrap:wrap}
+.wp{display:flex;align-items:center;gap:8px;padding:8px 16px;cursor:pointer;border:1px solid transparent;border-radius:8px;color:var(--slate);font-family:var(--disp);font-size:14px;letter-spacing:.05em}
+.wp .dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--slate);background:transparent}
+.wp.active{color:var(--teal);border-color:var(--line);background:var(--deck)}
+.wp.active .dot{border-color:var(--teal);background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.wp.off{opacity:.4;cursor:not-allowed}
+.leg{width:30px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 9px)}
+main{max-width:1180px;margin:0 auto;padding:22px}
+.screen{display:none}.screen.on{display:block}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}.route{margin-left:0}}
+/* phones — this gets opened on Android and iPhone as often as on a laptop */
+@media(max-width:640px){
+  body{font-size:15px}
+  header{padding:12px 14px;gap:10px}
+  .brand b{font-size:17px}
+  .route{width:100%;gap:6px}
+  .wp{flex:1 1 auto;justify-content:center;padding:9px 8px;font-size:12.5px;border:1px solid var(--line);background:#0A1F30}
+  .leg{display:none}
+  main{padding:14px 12px}
+  .card{padding:13px}
+  .kpi{font-size:22px}
+  .btn{width:100%}
+  .btn.small,.copybtn{width:auto}
+  .btn.big{font-size:16px}
+  .empty{padding:24px 6px}
+  .empty h2{font-size:21px}
+  .pane{padding:16px;width:100%;max-height:92vh}
+  .drawer{padding:8px}
+  table{font-size:12px}
+  th,td{padding:6px 5px}
+  .gauge .lbl{flex-direction:column;gap:2px;font-size:11px}
+  input,select,textarea{font-size:16px} /* 16px stops iOS zooming in on focus */
+  .step{gap:8px}
+  .drop{padding:20px 12px}
+}
+.card{background:var(--deck);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h3{font-size:13px;color:var(--slate);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.kpi{font-family:var(--mono);font-size:26px;color:var(--foam)}
+.kpi small{font-size:12px;color:var(--slate);display:block;font-family:var(--body);line-height:1.3;margin-top:2px}
+.btn{background:var(--teal);color:#04211D;border:none;border-radius:8px;padding:10px 16px;font-family:var(--disp);font-size:15px;letter-spacing:.05em;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.btn.amber{background:var(--amber);color:#2A1D02}
+.btn.slate{background:transparent;color:var(--slate);border:1px solid var(--line)}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn.big{padding:16px 22px;font-size:17px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+textarea,input,select{width:100%;background:#0A1F30;border:1px solid var(--line);border-radius:8px;color:var(--foam);padding:9px 11px;font-family:var(--body);font-size:14px}
+textarea{min-height:110px;resize:vertical}
+label{font-size:12px;color:var(--slate);display:block;margin:9px 0 4px;font-family:var(--mono)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--slate);text-align:left;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #14344C;vertical-align:top}
+.gauge{margin:10px 0}
+.gauge .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--slate);font-family:var(--mono);margin-bottom:4px;gap:10px}
+.bar{position:relative;height:14px;background:#0A1F30;border-radius:7px;border:1px solid var(--line)}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#177E8C,var(--teal))}
+.bar .band{position:absolute;top:-3px;bottom:-3px;border-left:2px solid var(--amber);border-right:2px solid var(--amber);opacity:.85}
+.chip{display:inline-block;padding:2px 9px;border-radius:20px;font-family:var(--mono);font-size:11px;border:1px solid var(--line)}
+.chip.ok{color:var(--green);border-color:var(--green)}
+.chip.warn{color:var(--amber);border-color:var(--amber)}
+.chip.bad{color:var(--coral);border-color:var(--coral)}
+.flag{padding:9px 12px;border-left:3px solid var(--amber);background:#132C40;border-radius:0 8px 8px 0;margin:7px 0;font-size:13px}
+.flag.ok{border-left-color:var(--green)}
+.flag.bad{border-left-color:var(--coral)}
+.muted{color:var(--slate);font-size:12.5px}
+.mono{font-family:var(--mono)}
+.hr{border-top:1px dashed var(--line);margin:14px 0}
+.copybtn{background:none;border:1px solid var(--line);color:var(--slate);border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;font-family:var(--mono)}
+.slide{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#0F2A3E}
+.slide h4{font-family:var(--mono);font-size:12px;color:var(--teal);margin-bottom:6px}
+pre.prompt{white-space:pre-wrap;background:#0A1F30;border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--mono);font-size:12px;color:#CBE3EC;margin:8px 0}
+.check{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px}
+.drawer{position:fixed;inset:0;background:rgba(4,12,20,.8);display:none;z-index:90;align-items:center;justify-content:center;padding:20px}
+.drawer.on{display:flex}
+.pane{background:var(--deck);max-height:88vh;width:min(720px,96vw);border:1px solid var(--line);border-radius:12px;padding:22px;overflow-y:auto}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;background:#0A1F30;cursor:pointer}
+.drop.hot{border-color:var(--teal);background:#0E2A3C}
+.step{display:flex;gap:12px;margin:10px 0;align-items:flex-start}
+.step b{font-family:var(--mono);color:var(--teal);font-size:13px;min-width:22px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--teal);padding:11px 18px;border-radius:9px;z-index:200;font-size:13px;max-width:min(560px,92vw);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.spark{width:100%;height:46px}
+.empty{text-align:center;padding:36px 20px}
+.empty h2{font-size:26px;margin-bottom:8px}
+footer{text-align:center;color:#3E5A6E;font-family:var(--mono);font-size:11px;padding:18px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>VOYAGE DECK</b><span>LinkedIn profile analyser · runs entirely on this computer</span></div>
+  <nav class="route">
+    <div class="wp active" data-s="s1" tabindex="0" role="button"><span class="dot"></span>1 · ANALYSE</div><div class="leg"></div>
+    <div class="wp off" data-s="s2" tabindex="0" role="button"><span class="dot"></span>2 · WRITE A POST</div><div class="leg"></div>
+    <div class="wp off" data-s="s3" tabindex="0" role="button"><span class="dot"></span>3 · TRACK RESULTS</div>
+  </nav>
+</header>
+
+<main>
+<!-- ================= SCREEN 1 ================= -->
+<section class="screen on" id="s1">
+
+  <div id="emptyState">
+    <div class="card">
+      <div class="empty">
+        <h2>Let's look at your LinkedIn profile.</h2>
+        <p class="muted" style="max-width:620px;margin:0 auto 6px">Nothing is uploaded anywhere. This page does the whole analysis on your own computer, and closes with your data still only on your machine.</p>
+        <p class="muted" style="max-width:620px;margin:0 auto 22px">Pick whichever is easier. The first takes about thirty seconds.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn big" id="goUpload">Upload my LinkedIn export</button>
+          <button class="btn big ghost" id="goManual">Type my numbers in</button>
+        </div>
+        <p class="muted" style="margin-top:18px">Just want to see what it does? <a href="#" id="goDemo" style="color:var(--teal)">Load the NavGuide sample profile</a></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Why you can't just paste your profile link</h3>
+      <p class="muted">LinkedIn does not let any outside tool read a profile from its web address — not this one, not the paid ones. Tools that claim to are scraping, which breaks LinkedIn's terms and gets accounts restricted. So the numbers have to come from you, and LinkedIn gives you two permitted ways to hand them over. Both are above board and take under a minute.</p>
+    </div>
+  </div>
+
+  <div id="loadedState" hidden>
+    <div class="card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn" id="analyzeBtn">Re-run the analysis</button>
+        <button class="btn ghost small" id="uploadBtn2">Load different data</button>
+        <button class="btn ghost small" id="manualBtn2">Add a post by hand</button>
+        <button class="btn ghost small" id="exportBtn">Save a backup</button>
+        <button class="btn slate small" id="clearBtn">Clear everything</button>
+        <span class="chip" id="srcChip">—</span>
+      </div>
+    </div>
+
+    <div class="grid g2" style="align-items:start">
+      <div class="card"><h3>Profile</h3><div id="pfBox"></div></div>
+      <div class="card">
+        <h3>The numbers</h3>
+        <div class="grid g4">
+          <div class="kpi" id="kPosts">–<small>posts on record</small></div>
+          <div class="kpi" id="kAvg">–<small>avg interactions</small></div>
+          <div class="kpi" id="kER">–<small>engagement rate</small></div>
+          <div class="kpi" id="kImpr">–<small>avg impressions</small></div>
+        </div>
+        <div class="hr"></div>
+        <div class="gauge"><div class="lbl"><span>ENGAGEMENT RATE vs healthy band 1.8–4.5%</span><span id="erLbl">–</span></div>
+          <div class="bar"><div class="band" id="erBand"></div><div class="fill" id="erFill" style="width:0%"></div></div></div>
+        <div class="gauge"><div class="lbl"><span>REACH — avg impressions vs 3–5× followers</span><span id="rcLbl">–</span></div>
+          <div class="bar"><div class="band" id="rcBand"></div><div class="fill" id="rcFill" style="width:0%"></div></div></div>
+        <div class="gauge"><div class="lbl"><span>CADENCE vs 3–5 posts / week</span><span id="cadLbl">–</span></div>
+          <div class="bar"><div class="band" id="cadBand"></div><div class="fill" id="cadFill" style="width:0%"></div></div></div>
+        <div id="verdictChips" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Diagnosis — what the numbers actually say</h3>
+      <div id="diagBox"><p class="muted">Press "Re-run the analysis".</p></div>
+    </div>
+
+    <div class="card">
+      <h3>What to do next — in order</h3>
+      <div id="actionBox"></div>
+    </div>
+
+    <div class="card">
+      <h3>Post log</h3>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>age</th><th>format</th><th>opening line</th><th>react</th><th>com</th><th>rep</th><th>impr</th><th>total</th><th></th></tr></thead>
+        <tbody id="postRows"></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h3>Groups — your reach multipliers</h3>
+      <div id="grpBox"></div>
+      <div style="display:flex;gap:6px;margin:10px 0"><input id="grpIn" placeholder="paste a group you have joined"><button class="btn small" id="grpAdd">Add</button></div>
+      <div id="grpGap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREEN 2 ================= -->
+<section class="screen" id="s2">
+  <div class="card">
+    <h3>What should I post today?</h3>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <select id="topicSel" style="max-width:400px"></select>
+      <input id="customTopic" placeholder="…or type your own subject" style="max-width:280px">
+      <button class="btn" id="briefBtn">Build today's brief</button>
+    </div>
+    <p class="muted" style="margin-top:8px">This gives you a <b>brief, not a finished post</b>. Take it to ChatGPT, Gemini or Claude, write the post there, then paste it back below and have it checked.</p>
+    <div id="briefOut"></div>
+  </div>
+
+  <div class="card">
+    <h3>Paste your drafted post</h3>
+    <textarea id="userPost" placeholder="Paste the post you wrote…"></textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn amber" id="checkBtn">Check this post</button>
+      <button class="btn" id="finalizeBtn" disabled>Decide the format &amp; build image prompts</button>
+    </div>
+    <div id="checkOut"></div>
+  </div>
+
+  <div class="card" id="formatCard" hidden>
+    <h3>Format decision &amp; image prompts</h3>
+    <div id="formatOut"></div>
+  </div>
+
+  <div class="card">
+    <h3>Best time to post — world basis</h3>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>audience block</th><th>their prime window</th><th>your clock (IST)</th><th>best days</th></tr></thead>
+      <tbody>
+        <tr><td>Singapore · SE Asia hubs</td><td>10:00–13:00 SGT</td><td class="mono">07:30–10:30</td><td>Tue–Thu</td></tr>
+        <tr><td>India · Gulf · EU morning overlap</td><td>09:00–11:00 CET / 12:00–14:00 GST</td><td class="mono" style="color:var(--teal)">13:30–15:00 ★</td><td>Tue–Thu</td></tr>
+        <tr><td>UK · EU lunch + US East early</td><td>12:00–14:00 BST / 07:00–09:00 EDT</td><td class="mono">16:30–18:30</td><td>Tue–Wed</td></tr>
+        <tr><td>US East business morning</td><td>09:00–11:00 EDT</td><td class="mono">18:30–20:30</td><td>Tue–Thu</td></tr>
+      </tbody></table></div>
+    <p class="muted" style="margin-top:8px">★ Best single slot: <b class="mono" style="color:var(--teal)">13:30–15:00 IST, Tuesday to Thursday</b>. Never two posts within 18 hours. Reply to every comment within 2–4 hours — that window decides how far the post travels.</p>
+  </div>
+</section>
+
+<!-- ================= SCREEN 3 ================= -->
+<section class="screen" id="s3">
+  <div class="card">
+    <h3>Track a post you published</h3>
+    <div class="grid g4">
+      <input id="tkUrl" placeholder="paste the live post link">
+      <input id="tkWhen" type="datetime-local">
+      <button class="btn" id="tkAdd">Start tracking</button>
+      <button class="btn ghost" id="reportBtn">Week report</button>
+    </div>
+    <p class="muted" style="margin-top:8px">Open the post, read the numbers, type them in. Do it at 1 hour, 24 hours and 72 hours. The curve tells you whether a post is still travelling or already dead.</p>
+  </div>
+  <div id="reportOut"></div>
+  <div id="trackList"></div>
+</section>
+</main>
+
+<div id="modalHost"></div>
+<footer>VOYAGE DECK · nothing leaves this computer · no passwords · no scraping · no account needed</footer>
+
+<script>
+/* ==================================================================
+   VOYAGE DECK — standalone share edition
+   One file. No server, no install, no internet needed after loading.
+   Everything below runs in the browser on the viewer's own machine.
+   ================================================================== */
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var D=null;
+
+function toast(m,ms){var t=document.createElement('div');t.className='toast';t.textContent=m;
+  document.body.appendChild(t);setTimeout(function(){t.remove()},ms||3800)}
+function modal(title,html,onMount){
+  var w=document.createElement('div');w.className='drawer on';
+  w.innerHTML='<div class="pane"><h2 style="margin-bottom:12px">'+esc(title)+'</h2><div id="mb"></div></div>';
+  document.body.appendChild(w);w.querySelector('#mb').innerHTML=html;
+  w.addEventListener('click',function(e){if(e.target===w)w.remove()});
+  if(onMount)onMount(w,function(){w.remove()});return w;
+}
+
+/* ---------------- storage ---------------- */
+function blank(){return {profile:{name:'',headline:'',followers:0,url:''},posts:[],groups:[],tracks:[],analysis:null,src:''}}
+try{var raw=localStorage.getItem('voyagedeck-share');D=raw?JSON.parse(raw):blank()}catch(e){D=blank()}
+function save(){try{localStorage.setItem('voyagedeck-share',JSON.stringify(D))}catch(e){}}
+
+/* ---------------- shared rules (same bands as the NavGuide build) ---------------- */
+/* Age parser. 'mo' and 'yr' MUST come before 'm' and 'y', or "1mo" reads as one MINUTE. */
+var AGE_RE=/(\d+)\s*(mo|yr|m|h|d|w|y)/i;
+var AGE_DAYS={m:1/1440,h:1/24,d:1,w:7,mo:30,yr:365,y:365};
+function ageDays(a){if(!a)return 0;var m=AGE_RE.exec(String(a));if(!m)return 0;
+  return (+m[1])*(AGE_DAYS[m[2].toLowerCase()]||0)}
+/* Word-aware. The (?![a-z]) guard stops "Leadership" counting as a maritime match. */
+var MARITIME=/(^|[^a-z])(maritime|marine|seafarer|seafaring|vessel|vessels|tanker|tankers|shipping|shipowner|nautical|drydock|port state|ship management|ship inspection|merchant navy|SIRE|OCIMF)([^a-z]|$)/i;
+function total(p){return (+p.likes||0)+(+p.comments||0)+(+p.reposts||0)}
+function fmtAge(days){if(days<1)return Math.max(1,Math.round(days*24))+'h';
+  if(days<7)return Math.round(days)+'d';if(days<30)return Math.round(days/7)+'w';
+  if(days<365)return Math.round(days/30)+'mo';return Math.round(days/365)+'yr'}
+
+/* ---------------- CSV parsing ---------------- */
+function parseCSV(text){
+  text=text.replace(/^﻿/,'');
+  var rows=[],row=[],cur='',q=false;
+  for(var i=0;i<text.length;i++){var c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++} else q=false } else cur+=c }
+    else if(c==='"')q=true;
+    else if(c===','){row.push(cur);cur=''}
+    else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur=''}
+    else if(c==='\r'){}
+    else cur+=c;
+  }
+  if(cur.length||row.length){row.push(cur);rows.push(row)}
+  return rows.filter(function(r){return r.some(function(x){return String(x).trim()!==''})});
+}
+/* LinkedIn changes its export layout regularly, and puts title rows above the real
+   header. So never assume a fixed column order — find the header row by looking for
+   the words we need, then map columns by name. */
+var FIELDS={
+  impressions:[/impression/i,/^views?$/i,/unique view/i],
+  likes:[/reaction/i,/^likes?$/i],
+  comments:[/comment/i],
+  reposts:[/repost/i,/^shares?$/i],
+  date:[/publish date/i,/created date/i,/^date/i,/post date/i,/created at/i],
+  topic:[/post title/i,/post text/i,/^text$/i,/content/i,/commentary/i,/headline/i,/description/i],
+  url:[/post url/i,/post link/i,/permalink/i,/^url$/i,/^link$/i],
+  format:[/post type/i,/media type/i,/^type$/i,/^format$/i],
+  engagements:[/^engagements?$/i,/total engagement/i]
+};
+function matchField(header){
+  var h=String(header||'').trim();
+  if(!h)return null;
+  for(var f in FIELDS){for(var i=0;i<FIELDS[f].length;i++){if(FIELDS[f][i].test(h))return f}}
+  return null;
+}
+function findHeaderRow(rows){
+  var best=-1,bestScore=0;
+  for(var r=0;r<Math.min(rows.length,25);r++){
+    var seen={},score=0;
+    for(var c=0;c<rows[r].length;c++){var f=matchField(rows[r][c]);if(f&&!seen[f]){seen[f]=1;score++}}
+    if(score>bestScore){bestScore=score;best=r}
+  }
+  return bestScore>=2?{row:best,score:bestScore}:null;
+}
+/* ---------------- XLSX reading, with no library ----------------
+   An .xlsx is a ZIP of XML files. Browsers can now unzip on their own via
+   DecompressionStream, so the portal reads Excel directly instead of making the
+   person convert to CSV first. No SheetJS, no CDN, still works offline.        */
+function u16(b,o){return b[o]|(b[o+1]<<8)}
+function u32(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0}
+async function inflateRaw(bytes){
+  if(typeof DecompressionStream==='undefined')throw new Error('nods');
+  var ds=new DecompressionStream('deflate-raw');
+  var s=new Blob([bytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function unzip(buf){
+  var b=new Uint8Array(buf),eocd=-1;
+  for(var i=b.length-22;i>=0&&i>b.length-66000;i--){if(u32(b,i)===0x06054b50){eocd=i;break}}
+  if(eocd<0)throw new Error('That does not look like a valid .xlsx file.');
+  var count=u16(b,eocd+10),off=u32(b,eocd+16),out={},p=off;
+  for(var k=0;k<count;k++){
+    if(u32(b,p)!==0x02014b50)break;
+    var method=u16(b,p+10),csize=u32(b,p+20),nlen=u16(b,p+28),elen=u16(b,p+30),
+        clen=u16(b,p+32),lho=u32(b,p+42);
+    var name='';for(var j=0;j<nlen;j++)name+=String.fromCharCode(b[p+46+j]);
+    var ln=u16(b,lho+26),le=u16(b,lho+28),start=lho+30+ln+le;
+    var raw=b.subarray(start,start+csize);
+    out[name]=method===0?Promise.resolve(raw):inflateRaw(raw);
+    p+=46+nlen+elen+clen;
+  }
+  var res={};
+  for(var n in out)res[n]=new TextDecoder('utf-8').decode(await out[n]);
+  return res;
+}
+function colIndex(ref){var s=ref.replace(/\d+/g,''),n=0;
+  for(var i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n-1}
+function sheetToRows(xml,shared){
+  var doc=new DOMParser().parseFromString(xml,'application/xml');
+  var rows=[],rs=doc.getElementsByTagName('row');
+  for(var r=0;r<rs.length;r++){
+    var cells=rs[r].getElementsByTagName('c'),line=[];
+    for(var c=0;c<cells.length;c++){
+      var cell=cells[c],ref=cell.getAttribute('r')||'',t=cell.getAttribute('t'),val='';
+      if(t==='inlineStr'){var is=cell.getElementsByTagName('t');
+        for(var q=0;q<is.length;q++)val+=is[q].textContent}
+      else{var v=cell.getElementsByTagName('v')[0];val=v?v.textContent:'';
+        if(t==='s')val=shared[+val]!==undefined?shared[+val]:''}
+      var idx=ref?colIndex(ref):line.length;
+      while(line.length<idx)line.push('');
+      line[idx]=val;
+    }
+    rows.push(line);
+  }
+  return rows;
+}
+async function readXLSX(buf){
+  var files=await unzip(buf);
+  var shared=[];
+  if(files['xl/sharedStrings.xml']){
+    var sd=new DOMParser().parseFromString(files['xl/sharedStrings.xml'],'application/xml');
+    var sis=sd.getElementsByTagName('si');
+    for(var i=0;i<sis.length;i++){
+      var ts=sis[i].getElementsByTagName('t'),s='';
+      for(var j=0;j<ts.length;j++){
+        if(ts[j].parentNode&&ts[j].parentNode.nodeName==='rPh')continue;
+        s+=ts[j].textContent}
+      shared.push(s);
+    }
+  }
+  /* LinkedIn's export has several sheets — a summary and the post table. Take
+     whichever sheet has the most recognisable columns rather than assuming sheet 1. */
+  var best=null,bestScore=0,names=[];
+  for(var f in files)if(/^xl\/worksheets\/sheet\d+\.xml$/.test(f))names.push(f);
+  names.sort();
+  for(var n=0;n<names.length;n++){
+    var rows=sheetToRows(files[names[n]],shared),h=findHeaderRow(rows);
+    if(h&&h.score>bestScore){bestScore=h.score;best=rows}
+    if(!best&&rows.length)best=rows;
+  }
+  if(!best)throw new Error('I opened the Excel file but found no sheets with data in them.');
+  return best;
+}
+
+function importCSVText(text){
+  var rows=parseCSV(text);
+  if(!rows.length)throw new Error('That file looks empty.');
+  return importRows(rows);
+}
+function importRows(rows){
+  /* simple format first: age,format,topic,likes,comments,reposts,impressions */
+  var h0=rows[0].map(function(x){return String(x).trim().toLowerCase()});
+  if(h0[0]==='age'&&h0.length>=7){
+    return rows.slice(1).map(function(c){return {age:c[0],format:c[1]||'text',topic:c[2],
+      likes:+c[3]||0,comments:+c[4]||0,reposts:+c[5]||0,impr:+c[6]||0}});
+  }
+
+  var hdr=findHeaderRow(rows);
+  if(!hdr)throw new Error('I could not find a header row with recognisable columns in that file. '+
+    'Check it is the Posts export from your profile Analytics page — it should have a column '+
+    'mentioning Impressions. If you are stuck, use "Type my numbers in" instead.');
+  var map={},names=rows[hdr.row];
+  for(var c=0;c<names.length;c++){var f=matchField(names[c]);if(f&&map[f]===undefined)map[f]=c}
+  var out=[],now=Date.now();
+  for(var r=hdr.row+1;r<rows.length;r++){
+    var cells=rows[r];
+    if(!cells.some(function(x){return String(x).trim()!==''}))continue;
+    var g=function(f){return map[f]===undefined?'':String(cells[map[f]]==null?'':cells[map[f]]).trim()};
+    var num=function(f){var v=g(f).replace(/[, ]/g,'');var n=parseFloat(v);return isNaN(n)?0:Math.round(n)};
+    var impr=num('impressions'), likes=num('likes'), com=num('comments'), rep=num('reposts');
+    /* some exports give only a combined engagements figure */
+    if(!likes&&!com&&!rep&&map.engagements!==undefined){likes=num('engagements')}
+    /* Keep rows that scored zero. A post that earned nothing is not noise — it is the
+       finding. Only skip a row that carries no identity at all (no date, link or text). */
+    if(!impr&&!likes&&!com&&!rep&&!g('date')&&!g('url')&&!g('topic'))continue;
+    var age='';
+    var ds=g('date');
+    if(ds){var t=Date.parse(ds);
+      if(isNaN(t)){var m=/(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})/.exec(ds);
+        if(m)t=Date.parse(m[3].length===2?('20'+m[3]):m[3],'-'+m[2]+'-'+m[1])}
+      if(!isNaN(t)&&t>0&&t<=now)age=fmtAge((now-t)/86400000);
+    }
+    var fm=(g('format')||'').toLowerCase();
+    fm=/carousel|document/.test(fm)?'carousel':/video/.test(fm)?'video':
+       /image|photo/.test(fm)?'image':/article|link/.test(fm)?'link':(fm||'text');
+    out.push({age:age,format:fm,topic:(g('topic')||g('url')||'(untitled post)').slice(0,160),
+              likes:likes,comments:com,reposts:rep,impr:impr,url:g('url')});
+  }
+  if(!out.length)throw new Error('I found the columns but no rows with any numbers in them.');
+  return out;
+}
+
+/* ---------------- analysis ---------------- */
+function analyze(){
+  var P=D.posts,n=P.length,f=+D.profile.followers||0;
+  if(!n){toast('No posts loaded yet.');return null}
+  var tots=P.map(total),sum=0;tots.forEach(function(v){sum+=v});
+  var avg=sum/n, er=f?(avg/f*100):null;
+  var wi=P.filter(function(p){return (+p.impr||0)>0});
+  var avgImpr=wi.length?wi.reduce(function(a,p){return a+(+p.impr)},0)/wi.length:0;
+  var reach=f?avgImpr/f:0;
+  var days=P.map(function(p){return ageDays(p.age)}).filter(function(d){return d>0});
+  var span=days.length?Math.max.apply(null,days):1;
+  var cad=n/(Math.max(span,1)/7);
+  var byF={};P.forEach(function(p){(byF[p.format]=byF[p.format]||[]).push(total(p))});
+  var fmt=Object.keys(byF).map(function(k){var v=byF[k],s=0;v.forEach(function(x){s+=x});
+    return {k:k,avg:s/v.length,n:v.length}}).sort(function(a,b){return b.avg-a.avg});
+  var best=P.slice().sort(function(a,b){return total(b)-total(a)})[0];
+  var zeroC=P.filter(function(p){return !(+p.comments)}).length;
+  var zeroAll=P.filter(function(p){return total(p)===0}).length;
+  var links=P.filter(function(p){return p.format==='link'||/lnkd\.in|https?:/i.test(p.topic||'')});
+  var linkEarned=0;links.forEach(function(p){linkEarned+=total(p)});
+  var maritime=D.groups.filter(function(g){return MARITIME.test(g)}).length;
+
+  var flags=[];
+  if(er!==null){
+    if(er<1.8)flags.push(['bad','Engagement rate '+er.toFixed(2)+'% is below the 1.8–4.5% healthy band for a personal profile. The writing itself needs work before reach does.']);
+    else if(er<=4.5)flags.push(['ok','Engagement rate '+er.toFixed(2)+'% sits inside the healthy 1.8–4.5% band. Your content is not the broken part — this is the number most people get wrong about themselves.']);
+    else flags.push(['ok','Engagement rate '+er.toFixed(2)+'% is above the band. Whatever you are doing on the writing side, keep doing it.']);
+  }
+  flags.push([reach>=3?'ok':'bad','Reach: '+f+' followers and '+avgImpr.toFixed(0)+' average impressions per post — '+reach.toFixed(1)+'× your follower count, against a 3–5× benchmark. '+(reach<3?'This is the binding constraint. Even a perfect post can only reach a few hundred people, so growing the right audience beats polishing copy.':'Healthy — your posts are travelling beyond your own network.')]);
+  flags.push([cad>=3?'ok':'bad','Cadence is '+cad.toFixed(1)+' posts per week against a 3–5 target. '+(cad<3?'Gaps let the algorithm forget you.':'Healthy.')]);
+  if(links.length)flags.push(['bad',links.length+' bare-link post'+(links.length>1?'s':'')+' earned '+linkEarned+' interactions between them. A URL in the body cuts distribution hard. Put the link in the first comment instead.']);
+  if(fmt.length){var line='Best format: '+fmt[0].k+' at '+fmt[0].avg.toFixed(1)+' average interactions across '+fmt[0].n+' post'+(fmt[0].n>1?'s':'')+'.';
+    if(fmt.length>1){var w=fmt[fmt.length-1];line+=' Weakest: '+w.k+' at '+w.avg.toFixed(1)+' across '+w.n+'.'}
+    flags.push(['warn',line])}
+  if(best)flags.push(['ok','Your single best post: "'+String(best.topic||'').slice(0,90)+'" — '+total(best)+' interactions on '+(best.impr||'?')+' impressions. Work out why that one landed, and repeat the shape, not the subject.']);
+  flags.push([zeroC>n/2?'bad':'ok',zeroC+' of '+n+' posts got zero comments. '+(zeroC>n/2?'Almost none of them end with a question. Comments are the strongest ranking signal there is — every post from now closes with one.':'Questions are landing.')]);
+  if(zeroAll>n/3)flags.push(['bad',zeroAll+' of '+n+' posts earned nothing at all. Study those before writing the next one.']);
+  if(D.groups.length){
+    if(!maritime)flags.push(['warn','None of the '+D.groups.length+' groups on record look industry-specific to your headline. Groups are the cheapest reach you have — join four to six where your actual buyers talk.']);
+    else flags.push(['ok',maritime+' of '+D.groups.length+' groups match your industry. Post into them and comment weekly.']);
+  }
+
+  /* ordered action list — the "what do I do now" the analyst would say out loud */
+  var acts=[];
+  if(reach<3)acts.push(['Fix reach first','Your writing is not the problem, your audience size is. Spend the next two weeks commenting on 5 posts a day from people in your industry, and join 4–6 industry groups. Reach moves before engagement does.']);
+  if(cad<3)acts.push(['Get to 3 posts a week','You are at '+cad.toFixed(1)+'. Pick Tuesday, Wednesday and Thursday, 13:30–15:00 IST, and hold the slot even when the post is not perfect.']);
+  if(links.length)acts.push(['Stop putting links in the body','Those '+links.length+' posts earned '+linkEarned+'. Put the URL in the first comment instead and the same post travels several times further.']);
+  if(zeroC>n/2)acts.push(['End every post with a question','Comments outrank likes by a wide margin. One real, open question at the end — not "thoughts?".']);
+  if(fmt.length>1)acts.push(['Post more '+fmt[0].k,fmt[0].k+' averages '+fmt[0].avg.toFixed(1)+' interactions for you; '+fmt[fmt.length-1].k+' averages '+fmt[fmt.length-1].avg.toFixed(1)+'. Shift the mix.']);
+  acts.push(['Reply inside 2 hours','The first two hours after posting decide how far LinkedIn carries it. Be at your desk when you post.']);
+
+  return {n:n,avg:avg,er:er,avgImpr:avgImpr,reach:reach,cad:cad,span:span,fmt:fmt,best:best,
+          zeroC:zeroC,zeroAll:zeroAll,links:links.length,maritime:maritime,flags:flags,acts:acts,
+          at:new Date().toISOString()};
+}
+
+/* ---------------- rendering ---------------- */
+function showLoaded(on){
+  $('emptyState').hidden=on;$('loadedState').hidden=!on;
+  document.querySelectorAll('.wp').forEach(function(w){
+    if(w.dataset.s!=='s1'){if(on)w.classList.remove('off');else w.classList.add('off')}});
+}
+function renderProfile(){
+  var p=D.profile;
+  $('srcChip').textContent='source: '+(D.src||'manual entry');
+  $('pfBox').innerHTML='<div style="font-family:var(--disp);font-size:19px">'+esc(p.name||'(no name given)')+'</div>'+
+    '<p class="muted" style="margin:4px 0 10px">'+esc(p.headline||'')+'</p>'+
+    '<div class="grid g2"><div class="kpi">'+(p.followers||0)+'<small>followers</small></div>'+
+    '<div><label style="margin-top:0">followers</label><input id="folIn" type="number" value="'+(p.followers||0)+'" style="max-width:140px"></div></div>'+
+    (p.url?'<p class="muted mono" style="margin-top:8px">'+esc(p.url)+'</p>':'');
+  var fi=$('folIn');if(fi)fi.onchange=function(){D.profile.followers=+fi.value||0;save();doAnalyze()};
+}
+function renderPosts(){
+  $('postRows').innerHTML=D.posts.map(function(p,i){
+    return '<tr><td class="mono">'+esc(p.age||'')+'</td><td>'+esc(p.format)+'</td><td>'+esc(String(p.topic||'').slice(0,90))+'</td>'+
+      '<td class="mono">'+(p.likes||0)+'</td><td class="mono">'+(p.comments||0)+'</td><td class="mono">'+(p.reposts||0)+'</td>'+
+      '<td class="mono">'+(p.impr||'–')+'</td><td class="mono" style="color:var(--teal)">'+total(p)+'</td>'+
+      '<td><button class="copybtn" onclick="delPost('+i+')">✕</button></td></tr>'}).join('')
+    ||'<tr><td colspan="9" class="muted">No posts.</td></tr>';
+}
+window.delPost=function(i){D.posts.splice(i,1);save();renderPosts();doAnalyze()};
+function renderGroups(){
+  $('grpBox').innerHTML=D.groups.length?'<ul style="list-style:none">'+D.groups.map(function(g,i){
+    return '<li style="padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px">'+esc(g)+' <button class="copybtn" onclick="delGrp('+i+')">✕</button></li>'}).join('')+'</ul>'
+    :'<p class="muted">None added yet. Groups are the cheapest reach on LinkedIn — add the ones you have joined and the analysis will tell you whether they match your audience.</p>';
+  var A=D.analysis;
+  $('grpGap').innerHTML=!A?'':(A.maritime||!D.groups.length?'':
+    '<div class="flag bad"><b>Audience mismatch.</b> None of your groups look like places your buyers actually gather. Search LinkedIn Groups for the four or five phrases your customers would use to describe their own job, and join those instead.</div>');
+}
+window.delGrp=function(i){D.groups.splice(i,1);save();renderGroups();doAnalyze()};
+$('grpAdd').onclick=function(){var v=$('grpIn').value.trim();if(!v)return;D.groups.push(v);save();renderGroups();doAnalyze();$('grpIn').value=''};
+
+function pct(v,s){return Math.max(0,Math.min(100,v/s*100))}
+function renderAnalysis(){
+  var A=D.analysis;if(!A)return;
+  $('kPosts').firstChild.nodeValue=A.n;
+  $('kAvg').firstChild.nodeValue=A.avg.toFixed(2);
+  $('kER').firstChild.nodeValue=A.er==null?'–':A.er.toFixed(1)+'%';
+  $('kImpr').firstChild.nodeValue=A.avgImpr.toFixed(0);
+  $('erBand').style.left=(1.8/6*100)+'%';$('erBand').style.width=((4.5-1.8)/6*100)+'%';
+  $('erFill').style.width=pct(A.er||0,6)+'%';
+  $('erLbl').textContent=A.er==null?'–':((A.er<1.8?'BELOW':A.er<=4.5?'IN BAND':'ABOVE')+' · '+A.er.toFixed(2)+'%');
+  $('rcBand').style.left=(3/8*100)+'%';$('rcBand').style.width=((5-3)/8*100)+'%';
+  $('rcFill').style.width=pct(A.reach,8)+'%';$('rcLbl').textContent=A.reach.toFixed(1)+'×';
+  $('cadBand').style.left=(3/7*100)+'%';$('cadBand').style.width=((5-3)/7*100)+'%';
+  $('cadFill').style.width=pct(A.cad,7)+'%';$('cadLbl').textContent=A.cad.toFixed(1)+' /wk';
+  $('verdictChips').innerHTML=A.flags.map(function(f){return '<span class="chip '+f[0]+'" style="margin:3px 4px 0 0">'+f[0].toUpperCase()+'</span>'}).join('');
+  $('diagBox').innerHTML=A.flags.map(function(f){return '<div class="flag '+f[0]+'">'+esc(f[1])+'</div>'}).join('')+
+    '<p class="muted mono" style="margin-top:8px">analysed '+new Date(A.at).toLocaleString()+' · '+A.n+' posts over '+A.span.toFixed(0)+' days</p>';
+  $('actionBox').innerHTML=A.acts.map(function(a,i){
+    return '<div class="step"><b>'+(i+1)+'</b><span><b>'+esc(a[0])+'</b><br><span class="muted">'+esc(a[1])+'</span></span></div>'}).join('');
+}
+function doAnalyze(){var a=analyze();if(a){D.analysis=a;save();renderAnalysis();renderGroups()}}
+$('analyzeBtn').onclick=doAnalyze;
+
+/* ---------------- loading data ---------------- */
+function afterLoad(srcLabel){
+  D.src=srcLabel;save();showLoaded(true);renderProfile();renderPosts();renderGroups();doAnalyze();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function uploadFlow(){
+  modal('Get all your posts in one file',
+   '<div class="flag bad"><b>Do not use the "View analytics" link under each post.</b> That is one post at a time and there is no export on it. The all-posts export lives on a different page.</div>'+
+   '<div class="step"><b>1</b><span>Click your <b>photo</b> at the top right → <b>View Profile</b>.</span></div>'+
+   '<div class="step"><b>2</b><span>Scroll down your own profile to the <b>Analytics</b> box (it sits under your About section) and click <b>Show all analytics</b>.</span></div>'+
+   '<div class="step"><b>3</b><span>Choose the <b>Posts</b> tab, then set the date range to <b>Past 365 days</b>.</span></div>'+
+   '<div class="step"><b>4</b><span>Click <b>Export</b> at the top right. One file, every post in that range.</span></div>'+
+   '<div class="step"><b>5</b><span>Drop that file below. <b>.xlsx works directly</b> — no converting needed.</span></div>'+
+   '<div class="drop" id="dz" style="margin-top:14px"><b>Drop your file here</b><br><span class="muted">.xlsx · .xls · .csv · .json — or click to choose</span>'+
+     '<input type="file" id="fz" accept=".xlsx,.xls,.csv,.txt,.json" hidden></div>'+
+   '<div id="dzMsg"></div>'+
+   '<p class="muted" style="margin-top:10px">The file is opened inside this page, on your own computer. Nothing is uploaded — there is no server here to upload it to.</p>'+
+   '<p class="muted"><b>One quirk to expect:</b> LinkedIn leaves the post text out of that export and gives only the links. So the "opening line" column will show a link instead of your words. Every number is still correct, and you can type the opening lines in later if you want them.</p>'+
+   '<div style="margin-top:12px"><button class="btn ghost" id="cx">Cancel</button></div>',
+   function(w,close){
+     var dz=w.querySelector('#dz'),fz=w.querySelector('#fz'),msg=w.querySelector('#dzMsg');
+     w.querySelector('#cx').onclick=close;
+     dz.onclick=function(){fz.click()};
+     ['dragenter','dragover'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.add('hot')})});
+     ['dragleave','drop'].forEach(function(e){dz.addEventListener(e,function(ev){ev.preventDefault();dz.classList.remove('hot')})});
+     dz.addEventListener('drop',function(ev){ev.preventDefault();if(ev.dataTransfer.files[0])read(ev.dataTransfer.files[0])});
+     fz.onchange=function(){if(fz.files[0])read(fz.files[0])};
+
+     function finish(rows,name){
+       if(!rows||!rows.length)throw new Error('No usable rows found in that file.');
+       D.posts=rows;close();
+       if(!D.profile.followers)askFollowers(name);else afterLoad('export · '+name);
+     }
+     function fail(e){msg.innerHTML='<div class="flag bad">'+esc(e.message||String(e))+'</div>'}
+
+     function read(file){
+       msg.innerHTML='<p class="muted" style="margin-top:10px">Reading '+esc(file.name)+'…</p>';
+       if(/\.xlsx$/i.test(file.name)){
+         var rb=new FileReader();
+         rb.onload=function(){
+           readXLSX(rb.result).then(function(rows){finish(importRows(rows),file.name)})
+            .catch(function(e){
+              fail(e&&e.message==='nods'
+                ?{message:'This browser is too old to open Excel files by itself. Either update Chrome or Edge, or open the file in Excel and do Save As → CSV, then drop the CSV here.'}
+                :e);
+            });
+         };
+         rb.readAsArrayBuffer(file);return;
+       }
+       if(/\.xls$/i.test(file.name)){
+         fail({message:'That is the older .xls format, which cannot be opened here. In Excel do Save As and choose either .xlsx or .csv, then drop that file in.'});return;
+       }
+       var r=new FileReader();
+       r.onload=function(){
+         try{
+           var txt=String(r.result),rows;
+           if(txt.trim()[0]==='{'||txt.trim()[0]==='['){
+             var j=JSON.parse(txt);
+             if(j.profile)D.profile=Object.assign(D.profile,j.profile);
+             if(j.groups)D.groups=j.groups;
+             rows=Array.isArray(j)?j:(j.posts||[]);
+           } else rows=importCSVText(txt);
+           finish(rows,file.name);
+         }catch(e){fail(e)}
+       };
+       r.readAsText(file);
+     }
+   });
+}
+function askFollowers(srcName){
+  modal('One more number',
+   '<p class="muted">'+D.posts.length+' posts loaded. LinkedIn does not put your follower count in that export, and the engagement rate cannot be worked out without it.</p>'+
+   '<label>How many followers do you have? (Me → Posts &amp; Activity shows it)</label>'+
+   '<input id="fol" type="number" placeholder="e.g. 131" style="max-width:200px">'+
+   '<label>Your name (optional, for the header)</label><input id="nm" placeholder="optional">'+
+   '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">'+
+   '<button class="btn" id="ok">Done</button>'+
+   '<button class="btn ghost" id="skip">Skip — I will add it later</button></div>'+
+   '<p class="muted" style="margin-top:8px">If you skip, everything still works except the engagement-rate gauge. There is a followers box on the profile card you can fill in any time, and the analysis updates the moment you do.</p>',
+   function(w,close){
+     function go(){
+       D.profile.followers=+w.querySelector('#fol').value||0;
+       D.profile.name=w.querySelector('#nm').value.trim()||D.profile.name;
+       close();afterLoad('export · '+srcName);
+     }
+     w.querySelector('#ok').onclick=go;
+     w.querySelector('#skip').onclick=function(){close();afterLoad('export · '+srcName)};
+   });
+}
+function manualFlow(){
+  modal('Type your numbers in',
+   '<p class="muted">Open your LinkedIn profile, go to <b>Posts &amp; Activity</b>, and read the numbers off your last eight to twelve posts. Impressions are shown under each post as "views". Two minutes of typing gives you the full analysis.</p>'+
+   '<div class="grid g2"><div><label>Your name</label><input id="mName" placeholder="optional"></div>'+
+   '<div><label>Followers *</label><input id="mFol" type="number" placeholder="e.g. 131"></div></div>'+
+   '<label>Headline (optional)</label><input id="mHead" placeholder="what your profile says under your name">'+
+   '<div class="hr"></div><b class="mono" style="color:var(--teal);font-size:12px">ADD POSTS — one row each, newest first</b>'+
+   '<div id="mRows"></div>'+
+   '<button class="btn ghost small" id="addRow" style="margin-top:8px">+ another post</button>'+
+   '<div style="margin-top:16px;display:flex;gap:10px"><button class="btn" id="mOk">Analyse these</button><button class="btn ghost" id="mNo">Cancel</button></div>',
+   function(w,close){
+     var host=w.querySelector('#mRows');
+     function row(){
+       var d=document.createElement('div');d.className='grid g4';d.style.marginTop='6px';
+       d.innerHTML='<input placeholder="how long ago e.g. 3d" class="r-age">'+
+         '<select class="r-fmt"><option>text</option><option>image</option><option>video</option><option>carousel</option><option>link</option></select>'+
+         '<input placeholder="first line of the post" class="r-top">'+
+         '<div style="display:flex;gap:4px"><input type="number" placeholder="rx" class="r-lk" style="width:52px">'+
+         '<input type="number" placeholder="com" class="r-cm" style="width:56px">'+
+         '<input type="number" placeholder="rep" class="r-rp" style="width:54px">'+
+         '<input type="number" placeholder="views" class="r-im" style="width:70px"></div>';
+       host.appendChild(d);
+     }
+     for(var i=0;i<5;i++)row();
+     w.querySelector('#addRow').onclick=row;
+     w.querySelector('#mNo').onclick=close;
+     w.querySelector('#mOk').onclick=function(){
+       var fol=+w.querySelector('#mFol').value||0;
+       if(!fol){toast('The follower count is needed — engagement rate cannot be worked out without it.',6000);return}
+       var out=[];
+       host.querySelectorAll('.grid').forEach(function(d){
+         var g=function(c){return d.querySelector(c).value.trim()};
+         var n=function(c){return +d.querySelector(c).value||0};
+         if(!g('.r-age')&&!g('.r-top')&&!n('.r-im')&&!n('.r-lk'))return;
+         out.push({age:g('.r-age'),format:d.querySelector('.r-fmt').value,topic:g('.r-top')||'(untitled)',
+                   likes:n('.r-lk'),comments:n('.r-cm'),reposts:n('.r-rp'),impr:n('.r-im')});
+       });
+       if(!out.length){toast('Add at least one post.',5000);return}
+       D.profile.name=w.querySelector('#mName').value.trim();
+       D.profile.headline=w.querySelector('#mHead').value.trim();
+       D.profile.followers=fol;
+       D.posts=out.concat(D.posts.length&&confirm('Keep the posts already loaded as well?')?D.posts:[]);
+       close();afterLoad('typed in by hand');
+     };
+   });
+}
+$('goUpload').onclick=uploadFlow;$('uploadBtn2').onclick=uploadFlow;
+$('goManual').onclick=manualFlow;$('manualBtn2').onclick=manualFlow;
+$('goDemo').onclick=function(e){e.preventDefault();
+  D.profile={name:'RITTIK DAS MAJUMDER',headline:'AI Operations Partner @ Navguide Solutions | AI Workflow Automation & Agentic AI | ERP Implementation | Maritime Tech',followers:131,url:'linkedin.com/in/rittikdasmajumder'};
+  D.groups=['STARTUP SPECIALISTS NETWORK GROUP — Entrepreneurs / Startups / Digital Media / AI Marketing',
+            'Tech Founders & Business Leadership: CEO, COO, CXO, CMO, CTO, HealthTech, FinTech, EdTech, Data & AI',
+            'Scaling Strategy Secrets: Growth Hacking, Funding, Business Development, AI Tools, Strategy',
+            'Technology Investor Club: Artificial Intelligence, Data Science, Fintech, IoT, Robotics & Cloud AI'];
+  D.posts=[
+    {age:'4h',format:'video',topic:"Most businesses are still waiting for the 'right software' to exist.",likes:0,comments:0,reposts:0,impr:6},
+    {age:'6d',format:'image',topic:'Three weeks ago, I walked into a room of 8 people who had never used a company ERP.',likes:1,comments:0,reposts:0,impr:55},
+    {age:'6d',format:'video',topic:'Nobody told me managing 190 vessels across 14 companies could be this broken.',likes:1,comments:0,reposts:0,impr:120},
+    {age:'3w',format:'video',topic:'Some festival greetings feel more meaningful than others. (Rath Yatra)',likes:0,comments:0,reposts:0,impr:189},
+    {age:'1mo',format:'image',topic:"We are officially moving out of the basic 'chatbox' era.",likes:4,comments:2,reposts:0,impr:214},
+    {age:'1mo',format:'image',topic:'90% of the AI tools you see on Social Media are completely useless.',likes:0,comments:0,reposts:0,impr:123},
+    {age:'1mo',format:'link',topic:'bare lnkd.in link post',likes:0,comments:0,reposts:0,impr:0},
+    {age:'1mo',format:'link',topic:'bare lnkd.in link post',likes:0,comments:0,reposts:0,impr:0},
+    {age:'1mo',format:'link',topic:'bare lnkd.in link post',likes:0,comments:0,reposts:0,impr:0},
+    {age:'1mo',format:'image',topic:'Built UdyogMitra AI — AI Financial Intelligence Advisor for Indian MSMEs',likes:11,comments:5,reposts:3,impr:356},
+    {age:'1mo',format:'image',topic:'Built ProposalPilot AI using n8n + OpenAI GPT + Gmail + Google Sheets',likes:2,comments:2,reposts:0,impr:160},
+    {age:'1mo',format:'image',topic:'Most people think you need to know coding to build AI automation.',likes:1,comments:1,reposts:0,impr:129}];
+  afterLoad('NavGuide sample · 7 Aug 2026');
+};
+$('clearBtn').onclick=function(){if(!confirm('Clear all data from this page?'))return;
+  D=blank();save();showLoaded(false);toast('Cleared.')};
+$('exportBtn').onclick=function(){
+  var b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='voyagedeck-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+};
+
+/* ---------------- nav ---------------- */
+document.querySelectorAll('.wp').forEach(function(w){
+  var go=function(){
+    if(w.classList.contains('off')){toast('Load your data on screen 1 first.');return}
+    document.querySelectorAll('.wp').forEach(function(x){x.classList.remove('active')});w.classList.add('active');
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(w.dataset.s).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  w.onclick=go;w.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+});
+
+/* ================= SCREEN 2 ================= */
+/* Hooks are written long on purpose. A 60-character hook reads like a slogan and
+   stops the reader from committing. LinkedIn truncates around 210 characters, so
+   the useful range is roughly 120-200: enough for a scene and a turn, still one line
+   of thought. Each hook here carries a concrete image and an unresolved tension. */
+var TOPICS=[
+ {t:'Show something you built — the strongest format there is',
+  hooks:['I spent three weekends building the thing I had complained about for a year. The build was the easy part; admitting how long I had tolerated the problem was not.',
+         'The tool I now open first every morning did not exist six months ago. We built it because the alternative was to keep pretending the manual version was fine.',
+         'Everyone in this industry talks about automating this step. Very few people show the version that actually runs on a Tuesday, with real data, when something breaks.'],
+  fmt:'image',aud:'peers in your industry carrying the same problem quietly',
+  angle:'Show the build, name the actual stack, attach one honest result. Build posts outperform opinion posts because they cannot be faked.'},
+ {t:'The expensive mistake — what went wrong and what it taught you',
+  hooks:['We got this wrong for eight months and nobody said it out loud, including me. The cost was not the money. It was every decision we stacked on top of it.',
+         'The most expensive lesson of my year had nothing to do with technology. It was that I kept asking a question everyone already knew the answer to.',
+         'I was solving the wrong problem, confidently, in front of people who were too polite to stop me. Here is what finally made it obvious.'],
+  fmt:'text',aud:'people senior enough to have made the same mistake and never posted about it',
+  angle:'Own it plainly, no redemption arc. The credibility comes from the admission, not the recovery.'},
+ {t:'A specific scene from your work — the day in the life',
+  hooks:['It is nearly midnight and someone on your team is still reformatting a report by hand, because the system that was supposed to do it never quite worked.',
+         'The part of this job nobody puts in the brochure happens before seven in the morning, and it is the part that decides how the whole day goes.',
+         'I watched someone spend most of an afternoon doing something that should have taken minutes. They were not slow. The process was.'],
+  fmt:'image',aud:'anyone who does this work and will recognise the room immediately',
+  angle:'One scene, told in the present tense, with the details a photograph would catch. Let the reader supply the outrage.'},
+ {t:'The counterintuitive truth from your own data',
+  hooks:['The number everyone in this field optimises for turned out to be the one that mattered least. We only found out because we finally measured the other one.',
+         'We ran the numbers properly, expecting to confirm what we already believed, and got the opposite answer. It changed how we work within a week.',
+         'Almost everything I was told about this when I started turned out to be half right, which is more dangerous than being wrong.'],
+  fmt:'carousel',aud:'practitioners who argue about this and will bring evidence',
+  angle:'Lead with the belief you held, then the measurement, then the correction. Use only figures you can defend.'},
+ {t:'Steps or a checklist — the practical how-to',
+  hooks:['Five things I check before this goes out. The third one catches more problems than the other four combined, and it is the one everybody skips.',
+         'Here is the actual sequence I follow, in order, with nothing tidied up and nothing left out. It took two years and several failures to settle on it.',
+         'If you only fix one thing on this list, make it the last one. Everything above it is housekeeping; that one is the difference.'],
+  fmt:'carousel',aud:'people who want to copy your process tomorrow morning',
+  angle:'Numbered, specific, no filler steps. Each step earns its place or gets cut.'},
+ {t:'The industry opinion you are willing to defend',
+  hooks:['Most of the advice written about this comes from people who have never had to live with the consequences of following it. I have, and I would argue the opposite.',
+         'I disagree with the standard answer here, and I can show my reasoning rather than just assert it. Tell me where it breaks.',
+         'This has been accepted wisdom in our industry for years. I think it quietly costs teams more than the problem it was meant to solve.'],
+  fmt:'text',aud:'peers who will argue in the comments — which is the entire point',
+  angle:'State the position in the first line. Give your reasoning, then explicitly invite the counter-argument.'}
+];
+
+/* Four lines per part, not one. A first-time writer needs to know what goes in the
+   paragraph, how long it runs, and what the common failure is — otherwise they
+   hand the brief to an AI and get back something generic. */
+var STRUCTURE=[
+ {part:'PART 1 — THE SCENE',lines:[
+  'Open inside one specific moment, not a general observation. Name the role of the person, where they are, and roughly what time of day it is.',
+  'Write it in the past tense as something that happened once, to you or in front of you. Two or three short paragraphs, one or two sentences each.',
+  'Include at least two details a photograph would have caught — the screen still open, the printed sheet, the second cup of coffee.',
+  'Common failure: starting with the industry rather than the moment. "Many companies struggle with…" is not a scene and the reader stops reading.']},
+ {part:'PART 2 — THE TENSION',lines:[
+  'Say what this actually costs, in hours, in stress, in risk, or in work that has to be redone. Be concrete about the cost, never dramatic about it.',
+  'Use only numbers you can defend if someone asks in the comments. If you do not have the figure, describe the cost in plain words instead of inventing one.',
+  'Make the reader feel recognised, not lectured. The line you want is the one where they think "that is exactly my Tuesday".',
+  'Common failure: turning this into a list of problems. It is one problem, felt properly, not five problems mentioned.']},
+ {part:'PART 3 — THE TURN',lines:[
+  'Describe what changed it, told as something you did or watched happen — not as a product pitch and not as advice.',
+  'Name the real things: the tool, the step, the decision, the person who suggested it. Specifics are what make this believable.',
+  'Say honestly what it did and did not fix. A turn that solves everything reads as marketing; a turn with an honest limit reads as experience.',
+  'Common failure: switching into brochure voice halfway through. If a sentence could appear on a landing page, rewrite it.']},
+ {part:'CLOSE — THE QUESTION',lines:[
+  'End with one open question the reader can answer from their own experience. Not "thoughts?" and not a yes-or-no.',
+  'The best question asks them to describe their own version of the situation you just described. That is what produces real comments.',
+  'Then one to three hashtags, on the very last line, and nothing after them.',
+  'Never put a link in the body. If you have one, write it out separately and put it in the first comment after posting.']}
+];
+var BANNED=['delve','unlock','elevate','seamless','game-changer','game changer',"in today's fast-paced",
+  'thrilled to announce','excited to announce','🚀','🔥','revolutioniz','cutting-edge','leverage the power'];
+
+$('topicSel').innerHTML=TOPICS.map(function(x,i){return '<option value="'+i+'">'+esc(x.t)+'</option>'}).join('');
+
+/* One block the person copies straight into ChatGPT or Gemini. Carrying the rules
+   across matters more than the topic does — without them the AI returns something
+   that fails half the checks on the way back. */
+function buildAIBrief(subject,T,hooks,ctx){
+  return (
+'Write one LinkedIn post for me.\n\n'+
+'SUBJECT\n'+subject+'\n\n'+
+'WHO IS READING\n'+T.aud+'\n\n'+
+(T.angle?'ANGLE\n'+T.angle+'\n\n':'')+
+(ctx?'MY OWN NUMBERS (context only — do not put these in the post)\n'+ctx+'\n\n':'')+
+'OPENING LINE\nUse one of these three, or write one in the same register. It is the first line and nothing goes above it.\n'+
+hooks.map(function(h,i){return '  '+(i+1)+'. '+h}).join('\n')+'\n\n'+
+'STRUCTURE — follow this exactly\n'+
+STRUCTURE.map(function(s){return s.part+'\n'+s.lines.map(function(l){return '  · '+l}).join('\n')}).join('\n\n')+'\n\n'+
+'RULES — these are not negotiable\n'+
+'· 180 to 260 words. Count them.\n'+
+'· First person, past tense for the scene. Short paragraphs of one or two sentences with a blank line between them.\n'+
+'· Vary sentence length. Some short. Some longer, carrying a clause.\n'+
+'· Concrete detail instead of abstraction: roles, times of day, tool names, what was on the screen.\n'+
+'· One open question as the final line before the hashtags.\n'+
+'· One to three hashtags, on the very last line.\n'+
+'· No link anywhere in the body. If a link is needed, write it separately labelled "first comment".\n'+
+'· Banned words and phrases: delve, unlock, elevate, seamless, game-changer, cutting-edge, revolutionise, leverage the power, in today\'s fast-paced world, thrilled to announce, excited to announce. No rocket or fire emojis. No exclamation chains.\n'+
+'· No bullet lists inside the body of the post.\n\n'+
+'TRUTH RULE — the important one\n'+
+'Use only facts I have given you. Invent no statistics, no percentages, no time savings, no client names, no testimonials, no product names, no certifications and no links. If a claim would make the post stronger but I have not given it to you, write [VERIFY: what you need from me] on its own line at the end instead of inventing it.\n\n'+
+'Return only the post. No preamble, no explanation, no alternative versions.'
+  );
+}
+
+$('briefBtn').onclick=function(){
+  var custom=$('customTopic').value.trim();
+  var T=custom?{t:custom,hooks:[],fmt:'image',aud:'the people you want to reach'}:TOPICS[+$('topicSel').value];
+  var A=D.analysis,ctx='';
+  if(A)ctx='Your own numbers: '+A.avg.toFixed(1)+' average interactions, engagement rate '+
+    (A.er==null?'unknown':A.er.toFixed(2)+'%')+', '+A.cad.toFixed(1)+' posts a week, best format so far '+
+    (A.fmt[0]?A.fmt[0].k:'unknown')+'.';
+  var hooks=T.hooks&&T.hooks.length?T.hooks:[
+    '[Write your own — open inside one specific moment: who was there, where, what time of day, and what was on the screen in front of them.]',
+    '[Write your own — open on the cost: the hours, the rework, the risk. Use only a figure you could defend if someone asked in the comments.]',
+    '[Write your own — open on the thing you believed when you started that turned out to be the opposite of true.]'];
+  var plain=$('customTopic').value.trim()||T.t;
+  $('briefOut').innerHTML='<div class="card" style="margin-top:14px;background:#0F2A3E">'+
+    '<b style="font-family:var(--disp);font-size:16px">TODAY\'S BRIEF — '+esc(T.t)+'</b>'+
+    '<p class="muted">'+esc(ctx||'Load your data on screen 1 to ground this in your own numbers.')+'</p>'+
+    (T.angle?'<p class="muted"><b>Angle:</b> '+esc(T.angle)+'</p>':'')+'<div class="hr"></div>'+
+    '<b class="mono" style="color:var(--teal);font-size:12px">HOOK OPTIONS — this is the first line of the post, nothing above it</b>'+
+    '<p class="muted" style="margin:4px 0 2px">LinkedIn cuts the preview around 210 characters. These are written close to that limit on purpose — a hook that is too short reads like a slogan and gives the reader nothing to commit to.</p>'+
+    hooks.map(function(h,i){return '<div class="flag"><b class="mono" style="color:var(--teal)">OPTION '+(i+1)+'</b> <span class="muted mono">'+h.length+' characters</span><br>'+esc(h)+'</div>'}).join('')+
+    '<div class="hr"></div><b class="mono" style="color:var(--teal);font-size:12px">STRUCTURE — what goes in each part</b>'+
+    STRUCTURE.map(function(s){
+      return '<div style="margin:10px 0"><b class="mono" style="color:var(--amber);font-size:12px">'+esc(s.part)+'</b>'+
+        '<ul style="margin:5px 0 0 18px;font-size:13px;line-height:1.6">'+
+        s.lines.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul></div>'}).join('')+
+    '<div class="hr"></div><span class="muted">Reader: <b>'+esc(T.aud)+'</b> · likely format: <b>'+esc(T.fmt)+
+    '</b> · 180–260 words · share into one or two groups 30 minutes after posting.</span>'+
+    '<div class="hr"></div>'+
+    '<b class="mono" style="color:var(--teal);font-size:12px">NOW TAKE THIS TO AN AI — COPY THE WHOLE INSTRUCTION BELOW</b>'+
+    '<pre class="prompt" id="aiBrief">'+esc(buildAIBrief(plain,T,hooks,ctx))+'</pre>'+
+    '<button class="copybtn" onclick="cp(\'aiBrief\')">copy the full instruction</button>'+
+    '<p class="muted" style="margin-top:8px">Paste that into ChatGPT, Gemini or Claude exactly as it is. Bring the post it writes back here and press <b>Check this post</b>.</p></div>';
+};
+
+var LAST=null;
+$('checkBtn').onclick=function(){
+  var t=$('userPost').value.trim();
+  if(!t){toast('Paste the post first.');return}
+  var lines=t.split(/\n+/).filter(function(x){return x.trim()});
+  var words=t.split(/\s+/).filter(Boolean).length;
+  var hook=lines[0]||'',tags=t.match(/#[\w]+/g)||[],urls=t.match(/https?:\/\/|www\./gi)||[];
+  var banned=BANNED.filter(function(b){return t.toLowerCase().indexOf(b)>=0});
+  var endsQ=/\?\s*(#[\w]+\s*)*$/.test(t);
+  var checks=[
+    [hook.length<=210,'Hook 210 characters or fewer','first line is '+hook.length+' characters'],
+    [words>=180&&words<=260,'Length 180–260 words',words+' words'],
+    [tags.length<=3,'Three hashtags at most',tags.length+' found'],
+    [urls.length===0,'No links in the body',urls.length?urls.length+' link(s) — move to the first comment':'clean'],
+    [banned.length===0,'No AI-tell phrases',banned.length?'found: '+banned.join(', '):'clean'],
+    [endsQ,'Ends with an open question',endsQ?('closes with — “'+(function(){var q=t.match(/[^.!?\n]*\?/g);return q?q[q.length-1].trim():''})()+'”'):'no closing question found — comments are the strongest ranking signal there is, so the last line before your hashtags should be a question'],
+    [lines.length>=4,'Broken into short paragraph blocks',lines.length+' blocks']];
+  var pass=checks.filter(function(c){return c[0]}).length;
+  $('checkOut').innerHTML='<div class="hr"></div>'+checks.map(function(c){
+    return '<div class="check"><span class="chip '+(c[0]?'ok':'bad')+'">'+(c[0]?'PASS':'FIX')+'</span><span><b>'+
+      esc(c[1])+'</b> — '+esc(c[2])+'</span></div>'}).join('')+
+    '<p class="mono" style="margin-top:8px;color:'+(pass===7?'var(--green)':'var(--amber)')+'">'+pass+
+    '/7 checks passed'+(pass===7?' — ready':' — fix and re-check, or carry on with your own judgement')+'</p>';
+  LAST=t;$('finalizeBtn').disabled=false;
+};
+
+/* ============================================================================
+   HEADLINE EXTRACTION
+   The old version sliced the first 12 words off a paragraph, which produced
+   on-image text cut mid-sentence — "…staring at", "…standard export file. Screen".
+   A carousel slide needs a headline, not a truncation. So: take the first whole
+   sentence; if it is long, fall back to the first clause; if still long, cut at
+   the last preposition boundary so the line always ends on a real idea.
+   ========================================================================== */
+/* A phrase may legitimately END on "this" or "my" — those are objects. It may not
+   end on an article, conjunction or dangling preposition. Keep the two lists apart. */
+var TAIL_WORDS=/^(a|an|the|and|or|but|so|to|of|in|on|at|by|for|from|with|into|than|as|about|through|while|when|which|who|is|are|was|were|be|been|using|called)$/i;
+var PREPS=/^(in|on|at|by|for|from|with|into|through|about|after|before|during|across|between|over|under|within|without|toward|towards|via|using|including|featuring)$/i;
+var LEAD_FILLER=/^(so|and|but|then|well|now|also|basically|actually|honestly)\b[,:]?\s+/i;
+function headline(src,maxWords){
+  var s=String(src||'').replace(/#\S+/g,'').replace(/https?:\S+/g,'')
+        .replace(/^\s*(\d+[).]|[-•—])\s*/,'').replace(/\s+/g,' ').trim();
+  if(!s)return '';
+  var isQ=/\?/.test(s);
+  /* a closing question has to arrive whole — never chop a question mid-thought */
+  maxWords=isQ?Math.max(maxWords||10,14):(maxWords||10);
+  /* first complete sentence */
+  var m=s.match(/^[^.!?]+[.!?]?/);
+  if(m)s=m[0];
+  s=s.replace(/[.!?]+\s*$/,'').replace(LEAD_FILLER,'');
+  var w=s.split(' ');
+  /* still long — try the first clause */
+  if(w.length>maxWords){
+    var c=s.split(/\s*[,;:—–]\s*/)[0];
+    var cw=c.split(' ');
+    if(cw.length>=4&&cw.length<=maxWords){s=c;w=cw}
+  }
+  /* still long — cut at the last preposition so it ends on a complete idea */
+  if(w.length>maxWords){
+    var cut=-1;
+    for(var i=4;i<Math.min(w.length,maxWords+1);i++)if(PREPS.test(w[i]))cut=i;
+    w=w.slice(0,cut>=4?cut:maxWords);
+  }
+  /* never end on a joining word */
+  while(w.length>3&&TAIL_WORDS.test(w[w.length-1]))w.pop();
+  var out=w.join(' ').replace(/[,;:—–]+$/,'').trim();
+  if(out)out=out.charAt(0).toUpperCase()+out.slice(1);
+  return out+(isQ&&!/\?$/.test(out)?'?':'');
+}
+
+/* ============================================================================
+   IMAGE PROMPT ENGINE
+   The weak prompts produced generic desk scenes with invented text scattered
+   through them. A prompt that reliably produces a clean slide has to specify
+   four things the old one left to chance: the layout, the typography, the exact
+   illustration subject, and an explicit ban on any text that was not asked for.
+   ========================================================================== */
+/* ============================================================================
+   FORMAT DECISION ENGINE
+
+   The first version was: (list markers >= 3 OR paragraph blocks >= 7) -> carousel.
+   That was broken, and not subtly. The brief on this same screen tells the writer to
+   use short one- or two-sentence paragraphs, so any post that FOLLOWED THE BRIEF
+   arrived with 8-10 blocks and was declared a carousel every single time. The rule
+   was measuring the brief's own instruction, not the post. It never actually decided.
+
+   This version scores four formats against independent signals and shows its working.
+   Two principles worth keeping in any future version of this product:
+     1. A signal that every input trips is not a signal. Block count is a symptom of
+        house style, not of content shape.
+     2. The machine proposes, the human disposes. The score is displayed and can be
+        overridden, because format is partly a judgement about the reader's mood.
+   ========================================================================== */
+var FORMAT_REASON={
+  carousel:'The post breaks into discrete points that can each stand alone on a slide. Carousels hold attention across several swipes, which lifts dwell time.',
+  image:'One continuous story with a single scene at its centre. A single strong image carries it; slicing it up would break the narrative.',
+  text:'Short, argued and conversational. Plain text with a strong opening regularly outperforms decorated posts, and it signals confidence.',
+  video:'This describes something being demonstrated or walked through. Video suits it best — but this portal does not generate video, so record it yourself.'
+};
+var FORMAT_OVERRIDE='';
+window.setFormat=function(k){FORMAT_OVERRIDE=k;$('finalizeBtn').onclick()};
+
+function decideFormat(t){
+  var text=String(t||''),low=text.toLowerCase();
+  var lines=text.split(/\n+/).filter(function(x){return x.trim()});
+  var words=text.split(/\s+/).filter(Boolean).length;
+  var sentences=text.split(/[.!?]+\s/).filter(function(x){return x.trim().length>3});
+  var s={carousel:0,image:0,text:0,video:0},why=[];
+
+  /* --- CAROUSEL: the post is genuinely enumerated ------------------------- */
+  var markers=(text.match(/(^|\n)\s*(\d+[).]|[-•*])\s+/g)||[]).length;
+  if(markers>=3){s.carousel+=4;why.push(markers+' explicit list markers — the post is already written as separate points')}
+  else if(markers>0){s.carousel+=1;why.push('only '+markers+' list marker(s) — not enough on its own to call it a list post')}
+  var enumHook=/\b(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(things|ways|steps|reasons|lessons|mistakes|rules|checks|questions|signs|habits|tips)\b/i.exec(text);
+  if(enumHook){s.carousel+=3;why.push('the post announces a count — "'+enumHook[0]+'" — which sets the reader up to expect a list')}
+  var parallel=sentences.filter(function(x){return /^\s*(check|use|start|stop|avoid|write|ask|keep|make|run|read|pick|set|do|never|always)\b/i.test(x)}).length;
+  if(parallel>=3){s.carousel+=2;why.push(parallel+' parallel instruction sentences — reads as a procedure')}
+
+  /* --- IMAGE: one continuous narrative ------------------------------------ */
+  var past=(low.match(/\b(was|were|had|walked|sat|watched|built|found|realised|realized|noticed|spent|told|asked|opened|stared|arrived)\b/g)||[]).length;
+  if(past>=4){s.image+=3;why.push(past+' past-tense narrative verbs — this is a story about something that happened, not a list')}
+  var firstPerson=(low.match(/\b(i|my|me|we|our)\b/g)||[]).length;
+  if(firstPerson>=6){s.image+=2;why.push(firstPerson+' first-person references — a personal account, which a single photograph supports well')}
+  var scene=/\b(morning|evening|night|midnight|desk|room|office|deck|floor|screen|monday|tuesday|wednesday|thursday|friday|\d{1,2}:\d{2}|am\b|pm\b)\b/i.test(text);
+  if(scene){s.image+=2;why.push('contains a concrete scene — a time or a place the reader can picture')}
+  if(words>=150&&words<=320&&markers<3){s.image+=1;why.push('length sits in the range a single-image story post handles best')}
+
+  /* --- TEXT: short, argued, conversational -------------------------------- */
+  if(words<130){s.text+=3;why.push('under 130 words — short enough that an image would dilute rather than help')}
+  var opinion=/\b(i think|i disagree|in my view|unpopular|most people|everyone says|the standard answer|i would argue|controversial)\b/i.test(text);
+  if(opinion){s.text+=3;why.push('takes an explicit position — opinion posts travel on the words, not on decoration')}
+  var questions=(text.match(/\?/g)||[]).length;
+  if(questions>=2){s.text+=1;why.push(questions+' questions — conversational register')}
+  if(markers===0&&past<3&&!scene){s.text+=1;why.push('no list, no narrative and no scene — nothing for an image to depict')}
+
+  /* --- VIDEO: recommended only, never generated --------------------------- */
+  var demo=/\b(demo|demonstrat|walk ?through|screen ?record|show you how|watch|live|tutorial|step by step on screen)\b/i.test(text);
+  if(demo){s.video+=4;why.push('describes something being shown or demonstrated — video would out-perform a still, though this portal cannot make one')}
+
+  /* --- resolve -------------------------------------------------------------
+     Video only wins if it is clearly ahead, because we cannot produce it and a
+     recommendation the operator cannot act on is worse than a usable second choice. */
+  var order=['carousel','image','text'];
+  var best=order[0];
+  order.forEach(function(k){if(s[k]>s[best])best=k});
+  if(s.carousel===s.image&&s.carousel===s.text){best='image';why.push('no signal was decisive — defaulting to a single image, the safest general choice')}
+  /* Video surfaces only on a strong, explicit demonstration signal, and never on a
+     tie-break. A recommendation the operator cannot act on is worse than a usable
+     second choice, so the bar is deliberately higher than for the other three. */
+  if(s.video>=4&&s.video>=s[best]){best='video'}
+  if(s[best]===0){best='image';why.push('nothing scored — defaulting to a single image')}
+  return {choice:best,scores:s,reasons:why,words:words,blocks:lines.length};
+}
+
+/* ============================================================================
+   ART DIRECTION LAYER
+
+   The prompts the engine writes are a competent default, not a house style. The
+   person posting has a taste the engine cannot infer from the words of the post.
+   So: one box, plain language in, every prompt rewritten out. A loop, not a
+   one-shot — write, look at the images, adjust the sentence, regenerate.
+
+   Two rules this obeys, and any future version should too:
+     1. NEVER LOSE THE OPERATOR'S WORDS. The parser below recognises a limited
+        vocabulary. Whatever it fails to recognise is still passed through to the
+        generator verbatim, in its own block. A parser that silently drops what it
+        did not understand is worse than no parser.
+     2. SHOW WHAT WAS UNDERSTOOD. The box reports back what it read, so a
+        misreading is visible immediately rather than after six bad images.
+   ========================================================================== */
+var ART={raw:'',p:null};
+/* Scored, not first-match-wins. "premium, 3d render, with a hand-drawn arrow" tripped
+   the vector rule on the word "drawn" and never reached the 3d rule. Count every hit
+   per medium and take the strongest; ties fall to the more explicit medium. */
+var ART_RULES=[
+ ['photo',/\b(photos?|photographs?|photographic|photography|realistic|real[- ]life|lifelike|cinematic|camera|shot on|documentary|lifestyle|candid)\b/gi],
+ ['3d',/\b(3d|three[- ]dimensional|render|rendered|isometric|clay|blender|octane)\b/gi],
+ ['collage',/\b(collage|mixed[- ]media|cut[- ]?outs?|torn paper|halftone|risograph)\b/gi],
+ ['vector',/\b(vectors?|flat|illustrations?|illustrated|hand[- ]drawn|drawn|graphic|infographics?|diagrams?|line art)\b/gi]
+];
+var MOOD_RULES=[
+ ['calm and unhurried',/\b(calm|quiet|still|peaceful|unhurried|serene|soft)\b/i],
+ ['urgent and high-stakes',/\b(urgent|tense|pressure|high stakes|critical|alarm|fast)\b/i],
+ ['warm and human',/\b(warm|human|friendly|approachable|welcoming|hopeful|optimistic)\b/i],
+ ['serious and authoritative',/\b(serious|formal|authoritative|corporate|professional|credible|trustworthy)\b/i],
+ ['premium and understated',/\b(premium|luxury|expensive|refined|understated|elegant|high end)\b/i],
+ ['raw and unpolished',/\b(raw|gritty|unpolished|honest|rough|real world|no gloss)\b/i],
+ ['energetic and bold',/\b(bold|loud|punchy|striking|dramatic|energetic|strong|eye catching)\b/i]
+];
+var CONTEXT_RULES=[
+ ['a working maritime environment — deck, bridge, engine room, port',/\b(maritime|marine|ship|vessel|tanker|deck|bridge|port|harbour|harbor|sea|crew|seafarer|nautical)\b/i],
+ ['a modern office or workspace',/\b(office|workspace|desk|meeting|boardroom|team|workplace)\b/i],
+ ['a factory, plant or industrial setting',/\b(factory|plant|industrial|warehouse|machinery|production|site)\b/i],
+ ['a software or data context, screens and interfaces',/\b(software|screen|dashboard|interface|app|code|data|system|automation)\b/i]
+];
+/* "warm not corporate" was being read as warm AND corporate. Check the few words
+   before a match for a negation before accepting it. Crude, but it catches the way
+   people actually write art direction — they say what they don't want. */
+function negated(t,word){
+  var re=new RegExp('(\\b(?:not|no|never|avoid|without|less|nothing)\\b[^.,;]{0,24}?)'+
+                    word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+  return re.test(t);
+}
+function parseArtDirection(txt){
+  var t=String(txt||'').trim();
+  var p={raw:t,medium:'vector',mood:[],context:'',people:'',density:'',tone:'',colours:[],understood:[]};
+  if(!t){p.understood.push('nothing entered — using the default house style');return p}
+  var bestM='',bestN=0;
+  for(var i=0;i<ART_RULES.length;i++){
+    var hits=(t.match(ART_RULES[i][1])||[]).length;
+    if(hits>bestN){bestN=hits;bestM=ART_RULES[i][0]}
+  }
+  if(bestM)p.medium=bestM;
+  p.understood.push('medium: '+({photo:'photographic',vector:'flat vector illustration','3d':'3D render',collage:'mixed-media collage'}[p.medium]));
+  for(var m=0;m<MOOD_RULES.length;m++){
+    var hit=MOOD_RULES[m][1].exec(t);
+    if(hit&&!negated(t,hit[0]))p.mood.push(MOOD_RULES[m][0]);
+  }
+  if(p.mood.length)p.understood.push('mood: '+p.mood.join(', '));
+  for(var c=0;c<CONTEXT_RULES.length;c++)if(CONTEXT_RULES[c][1].test(t)){p.context=CONTEXT_RULES[c][0];p.understood.push('setting: '+p.context);break}
+  if(/\b(no people|without people|no humans|no faces|objects only|abstract)\b/i.test(t)){p.people='none';p.understood.push('people: none')}
+  else if(/\b(silhouette|from behind|no faces shown|anonymous)\b/i.test(t)){p.people='silhouette';p.understood.push('people: silhouetted or from behind')}
+  else if(/\b(people|person|human|team|crew|worker|staff|hands|colleague)\b/i.test(t)){p.people='people';p.understood.push('people: real people, shown working')}
+  if(/\b(minimal|simple|clean|sparse|less|whitespace|uncluttered|plain)\b/i.test(t)){p.density='minimal';p.understood.push('density: minimal, lots of empty space')}
+  else if(/\b(detailed|rich|busy|layered|complex|dense|intricate)\b/i.test(t)){p.density='rich';p.understood.push('density: rich detail')}
+  if(/\b(dark|night|moody|black|low light|shadow)\b/i.test(t)){p.tone='dark';p.understood.push('tone: dark')}
+  else if(/\b(light|bright|airy|white background|daylight|sunny|pale)\b/i.test(t)){p.tone='light';p.understood.push('tone: light and bright')}
+  var hex=t.match(/#[0-9a-f]{6}\b/ig)||[];
+  var named=t.match(/\b(navy|teal|amber|gold|red|orange|green|blue|purple|grey|gray|white|black|cream|beige|maroon|copper|bronze|silver)\b/ig)||[];
+  p.colours=hex.concat(named);
+  if(p.colours.length)p.understood.push('colours mentioned: '+p.colours.join(', '));
+  return p;
+}
+function artMediumLine(p){
+  if(p.medium==='photo')return 'photorealistic editorial photograph, natural available light, shallow depth of field, 35mm or 50mm perspective';
+  if(p.medium==='3d')return 'clean 3D render, soft studio lighting, matte surfaces, gentle isometric camera, no glossy reflections';
+  if(p.medium==='collage')return 'mixed-media editorial collage, cut-paper shapes with visible grain and torn edges over flat colour';
+  return 'clean flat vector illustration, two or three tones, thin 2px line accents, gentle isometric tilt, soft long shadows';
+}
+function artBlock(p){
+  if(!p||(!p.raw&&!p.mood.length))return '';
+  var L=['','ART DIRECTION FROM THE OPERATOR — follow these before the defaults above'];
+  if(p.mood.length)L.push('· Mood: '+p.mood.join('; ')+'.');
+  if(p.context)L.push('· Setting: '+p.context+'.');
+  if(p.people==='none')L.push('· Show no people at all. Objects, spaces and diagrams only.');
+  if(p.people==='silhouette')L.push('· Any figure must be silhouetted, small, or seen from behind. No faces.');
+  if(p.people==='people')L.push('· Show real people at work, mid-action, not posed and not looking at the camera.');
+  if(p.density==='minimal')L.push('· Keep it minimal. One idea, generous empty space, nothing decorative.');
+  if(p.density==='rich')L.push('· Allow rich supporting detail, but keep one clear focal point.');
+  if(p.tone==='dark')L.push('· Dark, low-key treatment throughout.');
+  if(p.tone==='light')L.push('· Light, bright, high-key treatment throughout.');
+  if(p.colours.length)L.push('· Work these colours in: '+p.colours.join(', ')+'.');
+  /* verbatim pass-through — never drop what the parser did not recognise */
+  if(p.raw)L.push('· In the operator’s own words, follow this exactly: “'+p.raw+'”');
+  return L.join('\n');
+}
+
+var BG='deep navy #0B1B2B';
+var PALETTE='deep navy #0B1B2B base, teal #25C8B4 primary, amber #F2B33D accent, slate #8FA8B8 for depth — no other hues anywhere';
+/* Concept map: turn what the paragraph is ABOUT into something drawable, so the
+   six slides are six different pictures instead of the same desk six times. */
+var CONCEPTS=[
+ [/blank|empty|stare|staring|writer'?s block|guess|guessing|not know|unsure/i,
+  'an empty document window floating in dark space with a single blinking cursor, a faint question mark formed from dotted lines hovering above it'],
+ [/hour|hours|late|evening|night|midnight|time|slow|waste|wasted|friction|tedious|manual/i,
+  'an hourglass whose falling sand turns into small scattered task-cards, half of them piling up unfinished at the base'],
+ [/analy|data|metric|number|impression|engagement|benchmark|measure|track|curve|performance/i,
+  'a clean analytics panel showing three simple bar groups and one rising line, with a highlighted band marking the healthy range'],
+ [/built|build|made|tool|created|shipped|stack|automat/i,
+  'modular blocks clicking together into a single finished unit, one block mid-air about to lock into place'],
+ [/browser|local|machine|export|file|upload|privacy|own computer|offline/i,
+  'a browser window with a small padlock, and a single file icon moving into it along a short dotted path — nothing leaving the frame'],
+ [/screen 1|screen one|profile|audience|follower|reach|reader/i,
+  'concentric rings radiating outward from one central figure, the outer rings faint, showing how far a signal travels'],
+ [/write|writing|post|draft|content|hook|brief/i,
+  'a pen drawing a bold single line that resolves into a structured page outline with three stacked sections'],
+ [/question|ask|comment|reply|conversation|experience/i,
+  'a single speech bubble branching into several smaller ones along thin connecting lines'],
+ [/step|workflow|process|order|sequence|checklist/i,
+  'four connected nodes in a left-to-right flow, each a simple icon, joined by clean directional arrows'],
+ [/risk|restrict|ban|scrap|warning|problem|broken|wrong/i,
+  'a warning triangle beside a broken chain link, rendered calmly and diagrammatically, not dramatically']
+];
+/* Six slides showing the same hourglass is worse than six generic slides. Track what
+   has already been used and move to the next matching concept, so the carousel reads
+   as a sequence of different pictures rather than one picture repeated. */
+var SPARES=[
+ 'a single card lifted slightly out of a neat stack, casting a soft shadow on the ones beneath it',
+ 'two contrasting panels side by side, the left one cluttered and grey, the right one ordered and lit',
+ 'a winding dotted path straightening into one direct line between two simple markers',
+ 'a magnifying glass resting over one highlighted row in an otherwise plain list',
+ 'a set of nested brackets opening to reveal one small glowing element at the centre'
+];
+function conceptFor(text,role,used){
+  used=used||[];
+  function take(c){return used.indexOf(c)<0}
+  if(/HOOK/i.test(role))return 'one bold central symbol that states the theme at a glance, surrounded by generous empty space';
+  if(/CLOSING/i.test(role))return CONCEPTS[7][1];
+  var matched=[];
+  for(var i=0;i<CONCEPTS.length;i++)if(CONCEPTS[i][0].test(text))matched.push(CONCEPTS[i][1]);
+  for(var j=0;j<matched.length;j++)if(take(matched[j]))return matched[j];
+  for(var k=0;k<SPARES.length;k++)if(take(SPARES[k]))return SPARES[k];
+  return 'a single clear diagrammatic symbol representing the idea in the headline, with generous empty space around it';
+}
+function slidePrompt(txt,role,i,n,source,used,art){
+  var isHook=/HOOK/i.test(role), isClose=/CLOSING/i.test(role);
+  var subject=conceptFor((source||txt)+' '+txt,role,used);
+  if(used&&used.indexOf(subject)<0)used.push(subject);
+  var A=art||null;
+  var styleLine=A?artMediumLine(A):'clean flat vector, two or three tones, thin 2px line accents, gentle isometric tilt, soft long shadows';
+  var noFaces=(A&&A.people==='people')?'':'· No human faces. If a figure is needed, show it small, from behind or in silhouette.\n';
+  var typeScale=isHook?'very large — the headline is the hero of this slide'
+                      :'large, but leaving the illustration room to breathe';
+  return (
+'Professional LinkedIn carousel slide. 1080 x 1350 portrait. Slide '+i+' of '+n+'.\n'+
+'\n'+
+'LAYOUT\n'+
+'· Flat '+BG+' background, edge to edge, no frame or border.\n'+
+'· Small rounded chip in the top-left corner reading exactly "SLIDE '+i+' OF '+n+'" — uppercase, letter-spaced, teal #25C8B4 on a slightly lighter navy pill.\n'+
+'· Headline sits in the upper third, left-aligned, with a wide left margin. Render EXACTLY and ONLY these words:\n'+
+'  "'+txt+'"\n'+
+'· Typography: heavy condensed grotesque sans, tight line spacing, pure white #FFFFFF, with the last two or three words in amber #F2B33D. Set '+typeScale+'.\n'+
+'· Lower two-thirds: a single centred illustration with generous empty space around it. Do not fill the corners.\n'+
+'\n'+
+'ILLUSTRATION\n'+
+'· Subject: '+subject+'.\n'+
+'· Style: '+styleLine+'. Editorial quality — the standard of a Stripe or Linear marketing page, not clip-art.\n'+
+'· Palette: '+PALETTE+'.\n'+
+'· Ambience: faint teal and amber circuit traces entering from the top-right and left edges at low opacity. Keep the centre clear.\n'+
+artBlock(A)+
+'\n'+
+'CRITICAL — read carefully\n'+
+'· Render NO text anywhere in this image except the headline and the slide chip quoted above. No captions, no labels, no filenames, no UI text, no screen contents, no logos, no brand names, no watermark, no signature.\n'+
+'· Spell the headline character for character exactly as quoted. Check every letter before finishing.\n'+
+'· The headline must be a complete phrase and must not be cut off at the edge of the frame. Size the type to fit.\n'+
+((A&&A.medium==='photo')?'· No AI-render gloss, no oversaturation, no lens flare, no bokeh balls.\n'
+                        :'· No photorealism, no 3D render, no bevels, no lens flare, no decorative gradients.\n')+
+(isHook||isClose?'':noFaces)+
+'· No distorted hands, faces or objects anywhere.'
+  );
+}
+$('finalizeBtn').onclick=function(){
+  var t=LAST;if(!t)return;
+  var lines=t.split(/\n+/).filter(function(x){return x.trim()}),hook=lines[0]||'';
+  var D2=decideFormat(t);
+  var fmt=FORMAT_OVERRIDE||D2.choice;
+  var A=ART.p||parseArtDirection(ART.raw);ART.p=A;
+  var CHIPS=['photographic, real people at work','flat vector, minimal, lots of space',
+             'dark and cinematic','warm and human, not corporate','premium and understated',
+             'no people, objects only','maritime — deck and bridge','bright and airy'];
+  var html='<div class="card" id="artBox" style="position:sticky;top:66px;z-index:20;background:#11314A;border-color:var(--teal);margin:0 0 12px">'+
+    '<h3 style="color:var(--teal)">Tell it what the images should feel like</h3>'+
+    '<p class="muted" style="margin-bottom:8px">One or two plain sentences. Not prompt language — just say it the way you would say it to a designer. Every prompt below is rewritten from what you type here. Change it, regenerate, look again.</p>'+
+    '<textarea id="artIn" style="min-height:70px" placeholder="e.g. real photographs of people actually working, warm not corporate, nothing that looks like stock imagery">'+esc(ART.raw)+'</textarea>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+
+      CHIPS.map(function(c){return '<button class="copybtn" onclick="artChip(\''+c.replace(/'/g,"\\'")+'\')">+ '+esc(c)+'</button>'}).join('')+'</div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">'+
+      '<button class="btn small" onclick="applyArt()">Regenerate all prompts</button>'+
+      (ART.raw?'<button class="btn small slate" onclick="clearArt()">Back to the default style</button>':'')+'</div>'+
+    (A.understood.length?'<p class="muted" style="margin-top:9px"><b>Read as:</b> '+esc(A.understood.join(' · '))+
+      '<br>Anything it did not recognise is still passed to the image generator word for word, so nothing you write is lost.</p>':'')+
+    '</div>'+
+    '<div class="flag ok"><b>Decision: '+fmt.toUpperCase()+' post.</b> '+esc(FORMAT_REASON[fmt])+
+    (FORMAT_OVERRIDE?' <span class="mono" style="color:var(--amber)">(you chose this)</span>':'')+'</div>'+
+    '<div class="card" style="background:#0A1F30;margin:10px 0"><b class="mono" style="color:var(--teal);font-size:12px">HOW IT DECIDED — the signals it counted</b>'+
+    ['carousel','image','text','video'].map(function(k){
+      var s=D2.scores[k],w=Math.max(0,Math.min(100,s*10));
+      return '<div class="gauge"><div class="lbl"><span>'+k.toUpperCase()+(k===D2.choice?' ← chosen':'')+'</span><span>'+s.toFixed(1)+'</span></div>'+
+        '<div class="bar"><div class="fill" style="width:'+w+'%'+(k===D2.choice?'':';opacity:.45')+'"></div></div></div>'}).join('')+
+    '<ul class="muted" style="margin:8px 0 0 18px;font-size:12.5px;line-height:1.6">'+
+      D2.reasons.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul>'+
+    '<p class="muted" style="margin-top:10px">This is a judgement, not a rule. Override it if you disagree:</p>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">'+
+      ['carousel','image','text'].map(function(k){
+        return '<button class="btn small '+(fmt===k?'':'ghost')+'" onclick="setFormat(\''+k+'\')">'+k+'</button>'}).join('')+
+      '<button class="btn small slate" onclick="setFormat(\'\')">use the suggestion</button></div></div>';
+  if(fmt==='carousel'){
+    var body=lines.slice(1).filter(function(l){return l.length>15});
+    var qs=t.match(/[^.!?\n]*\?/g);var closing=qs?qs[qs.length-1].trim():'What has your experience been?';
+    body=body.filter(function(l){return l.trim()!==closing});
+    var step=Math.max(1,Math.floor(body.length/4));
+    var picks=[];for(var i=0;i<body.length&&picks.length<4;i+=step)picks.push(body[i]);
+    var slides=[{r:'HOOK title slide',x:headline(hook,9),src:hook}]
+      .concat(picks.map(function(p){return {r:'point slide',x:headline(p,10),src:p}}))
+      .concat([{r:'CLOSING question',x:headline(closing,11),src:closing}]).slice(0,6);
+    var usedConcepts=[];
+    html+=slides.map(function(s,i){
+      return '<div class="slide"><h4>SLIDE '+(i+1)+' · '+s.r+'</h4>'+
+        '<p class="muted" style="margin:-2px 0 6px">On-image headline: <b style="color:var(--foam)">“'+esc(s.x)+'”</b> <span class="mono">('+s.x.split(' ').length+' words)</span></p>'+
+        '<pre class="prompt" id="sp'+i+'">'+esc(slidePrompt(s.x,s.r,i+1,slides.length,s.src,usedConcepts,A))+
+        '</pre><button class="copybtn" onclick="cp(\'sp'+i+'\')">copy this prompt</button></div>'}).join('');
+    html+='<div class="flag"><b>How to use these.</b> Paste one prompt at a time, in order, into Gemini, ChatGPT or Nano Banana. Before moving to the next slide check three things: is the headline spelled letter for letter as quoted, is any word cut off at the edge, and has the generator added text you did not ask for. Those three account for almost every bad carousel. When all six are approved, combine them into a single PDF and post it as a LinkedIn <b>document</b>, not as images.</div>';
+  } else if(fmt==='image'){
+    var p=
+(A.medium==='vector'&&ART.raw?'Editorial illustration for a LinkedIn post. 1080 x 1350 portrait.\n'
+                             :'Editorial photograph for a LinkedIn post. 1080 x 1350 portrait.\n')+
+'\n'+
+'SUBJECT\n'+
+'· The moment described here, captured as if a documentary photographer happened to be present: '+hook+'\n'+
+((A.people==='none')?'· No people. Show the place and the objects that carry the story.\n'
+ :'· One clear human subject, mid-action, not posed and not looking at the camera. Three-quarter or from behind.\n')+
+'\n'+
+'TREATMENT\n'+
+'· '+artMediumLine(A)+'.\n'+
+'· One dominant light source. Deep shadows allowed. Cool navy shadow tones, warm highlight.\n'+
+'· Real working environment with honest clutter — not a tidy stock-photo set, not a stock-photo smile.\n'+
+'· No wide-angle distortion.\n'+
+artBlock(A)+
+'\n'+
+'CRITICAL\n'+
+'· NO text of any kind anywhere in this image. No captions, no signage, no screen text, no logos, no brand names, no watermark.\n'+
+'· No distorted hands, faces or objects. No extra fingers.\n'+
+'· Invent no company names, no ship names, no identification numbers, nothing readable.\n'+
+'· No AI-render gloss, no oversaturation, no lens flare, no bokeh balls.';
+    html+='<div class="slide"><h4>SINGLE IMAGE</h4><pre class="prompt" id="sp0">'+esc(p)+
+      '</pre><button class="copybtn" onclick="cp(\'sp0\')">copy this prompt</button></div>';
+  } else html+='<p class="muted">No image needed. Post the text in the window shown below.</p>';
+  $('formatCard').hidden=false;$('formatOut').innerHTML=html;
+  window.scrollTo({top:$('formatCard').offsetTop-70,behavior:'smooth'});
+};
+/* the loop: type, regenerate, look at the images, adjust the sentence, go again */
+window.applyArt=function(){
+  var v=$('artIn')?$('artIn').value.trim():'';
+  ART.raw=v;ART.p=parseArtDirection(v);
+  $('finalizeBtn').onclick();
+  toast(v?'All prompts rewritten to your direction.':'Back to the default style.',4200);
+  var b=$('artBox');if(b)b.scrollIntoView({block:'start',behavior:'smooth'});
+};
+window.clearArt=function(){ART.raw='';ART.p=null;$('finalizeBtn').onclick();toast('Default style restored.')};
+window.artChip=function(c){
+  var el=$('artIn');if(!el)return;
+  el.value=el.value.trim()?el.value.trim().replace(/[.,]\s*$/,'')+', '+c:c;
+  el.focus();
+};
+window.cp=function(id){var t=$(id).textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Prompt copied.')});
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+    try{document.execCommand('copy');toast('Prompt copied.')}catch(e){}a.remove()}};
+
+/* ================= SCREEN 3 ================= */
+$('tkAdd').onclick=function(){
+  var u=$('tkUrl').value.trim();if(!u){toast('Paste the post link.');return}
+  D.tracks.push({url:u,when:$('tkWhen').value||new Date().toISOString().slice(0,16),points:[]});
+  save();renderTracks();$('tkUrl').value='';toast('Tracking started.');
+};
+function spark(pts){
+  if(!pts.length)return '<span class="muted">no readings yet</span>';
+  var vals=pts.map(function(p){return (+p.likes||0)+(+p.comments||0)+(+p.reposts||0)});
+  var max=Math.max.apply(null,vals.concat([1])),W=260,H=42;
+  var xs=vals.map(function(v,i){return [(i/Math.max(vals.length-1,1))*W,H-(v/max)*(H-6)-2]});
+  var path=xs.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ');
+  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path d="'+path+
+    '" fill="none" stroke="#25C8B4" stroke-width="2"/><circle cx="'+xs[xs.length-1][0]+'" cy="'+xs[xs.length-1][1]+'" r="3" fill="#F2B33D"/></svg>';
+}
+function renderTracks(){
+  $('trackList').innerHTML=D.tracks.map(function(t,i){
+    var last=t.points[t.points.length-1];
+    var tot=last?(+last.likes||0)+(+last.comments||0)+(+last.reposts||0):0;
+    var f=D.profile.followers||0,er=(f&&last)?((tot/f)*100).toFixed(2)+'%':'–';
+    var vs=(D.analysis&&last)?(tot-D.analysis.avg).toFixed(1):null;
+    return '<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+
+      '<span class="chip">LinkedIn</span><span class="mono" style="color:var(--teal);font-size:12px;word-break:break-all">'+esc(t.url)+'</span>'+
+      '<button class="copybtn" onclick="delTrack('+i+')">✕</button></div>'+
+      '<div class="grid g4" style="margin-top:10px;align-items:center">'+
+      '<div class="kpi">'+(last?tot:'–')+'<small>interactions (latest)</small></div>'+
+      '<div class="kpi">'+er+'<small>engagement rate</small></div>'+
+      '<div class="kpi">'+(last?(last.impr||'–'):'–')+'<small>impressions</small></div>'+
+      '<div>'+spark(t.points)+'</div></div>'+
+      (vs!==null?'<p class="muted mono">vs your average of '+D.analysis.avg.toFixed(2)+': '+(vs>=0?'+':'')+vs+'</p>':'')+
+      '<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">'+
+      '<input type="number" id="tl'+i+'" placeholder="reactions" style="width:100px">'+
+      '<input type="number" id="tc'+i+'" placeholder="comments" style="width:100px">'+
+      '<input type="number" id="tp'+i+'" placeholder="reposts" style="width:96px">'+
+      '<input type="number" id="ti'+i+'" placeholder="impressions" style="width:112px">'+
+      '<button class="btn small" onclick="addPoint('+i+')">Log reading</button>'+
+      '<button class="btn small ghost" onclick="syncOne('+i+')">Add to my post log</button></div>'+
+      (t.points.length?'<p class="muted mono" style="margin-top:6px">'+t.points.length+' reading(s)</p>':'')+'</div>';
+  }).join('')||'<p class="muted" style="margin-top:12px">Nothing tracked yet. Publish a post, paste the link above, and log the first reading about an hour later.</p>';
+}
+window.delTrack=function(i){D.tracks.splice(i,1);save();renderTracks()};
+window.addPoint=function(i){
+  D.tracks[i].points.push({at:new Date().toISOString(),likes:+$('tl'+i).value||0,
+    comments:+$('tc'+i).value||0,reposts:+$('tp'+i).value||0,impr:+$('ti'+i).value||0});
+  save();renderTracks();toast('Logged.');
+};
+window.syncOne=function(i){
+  var t=D.tracks[i],last=t.points[t.points.length-1];
+  if(!last){toast('Log a reading first.');return}
+  var hrs=Math.max(1,Math.round((Date.now()-new Date(t.when).getTime())/3600000));
+  D.posts.unshift({age:hrs<24?hrs+'h':Math.round(hrs/24)+'d',format:'tracked',
+    topic:'[tracked] '+t.url.slice(0,70),likes:last.likes,comments:last.comments,
+    reposts:last.reposts,impr:last.impr,url:t.url});
+  save();renderPosts();doAnalyze();toast('Added and re-analysed.',5000);
+};
+$('reportBtn').onclick=function(){
+  var A=D.analysis;
+  var cut=Date.now()-7*86400000;
+  var recent=D.tracks.filter(function(t){var d=Date.parse(t.when);return isNaN(d)||d>=cut});
+  var lt=function(t){var p=t.points[t.points.length-1];return p?(+p.likes||0)+(+p.comments||0)+(+p.reposts||0):0};
+  var li=function(t){var p=t.points[t.points.length-1];return p?(+p.impr||0):0};
+  var n=recent.length,inter=0;recent.forEach(function(t){inter+=lt(t)});
+  var imps=recent.map(li).filter(function(v){return v>0});
+  var ai=imps.length?imps.reduce(function(a,b){return a+b},0)/imps.length:0;
+  var avg=n?inter/n:0,f=D.profile.followers||0;
+  var er=(f&&n)?avg/f*100:0,rr=f?ai/f:0;
+  var d=function(now,before){return before?(((now-before)/before)*100).toFixed(1):null};
+  var arrow=function(v){return v==null?'—':(v>=0?'▲ +':'▼ ')+v+'%'};
+  var col=function(v){return v==null?'var(--slate)':(v>=0?'var(--green)':'var(--coral)')};
+  $('reportOut').innerHTML='<div class="card"><h3>Week report — last 7 days</h3><div class="grid g4">'+
+    '<div class="kpi">'+n+'<small>posts made · target 3–5</small></div>'+
+    '<div class="kpi">'+inter+'<small>total interactions</small></div>'+
+    '<div class="kpi">'+er.toFixed(2)+'%<small>engagement rate · '+(er>=1.8&&er<=4.5?'in band':er<1.8?'below band':'above band')+'</small></div>'+
+    '<div class="kpi">'+rr.toFixed(1)+'×<small>reach · '+(rr>=3?'in band':'below band')+'</small></div></div><div class="hr"></div>'+
+    '<table><thead><tr><th></th><th>this week</th><th>your baseline</th><th>change</th><th>healthy band</th></tr></thead><tbody>'+
+    '<tr><td>Avg interactions / post</td><td class="mono">'+avg.toFixed(1)+'</td><td class="mono">'+(A?A.avg.toFixed(1):'–')+
+      '</td><td class="mono" style="color:'+col(A?d(avg,A.avg):null)+'">'+arrow(A?d(avg,A.avg):null)+'</td><td class="muted">—</td></tr>'+
+    '<tr><td>Engagement rate</td><td class="mono">'+er.toFixed(2)+'%</td><td class="mono">'+(A&&A.er!=null?A.er.toFixed(2)+'%':'–')+
+      '</td><td class="mono" style="color:'+col(A&&A.er?d(er,A.er):null)+'">'+arrow(A&&A.er?d(er,A.er):null)+'</td><td class="muted">1.8–4.5%</td></tr>'+
+    '<tr><td>Avg impressions</td><td class="mono">'+ai.toFixed(0)+'</td><td class="mono">'+(A?A.avgImpr.toFixed(0):'–')+
+      '</td><td class="mono" style="color:'+col(A?d(ai,A.avgImpr):null)+'">'+arrow(A?d(ai,A.avgImpr):null)+'</td><td class="muted">3–5× followers</td></tr>'+
+    '</tbody></table><p class="muted" style="margin-top:10px">Readings are typed in by hand. LinkedIn does not give outside tools any way to read these numbers back, so nothing here is estimated or guessed — it is exactly what you entered.</p></div>';
+};
+
+/* ---------------- boot ---------------- */
+(function(){
+  var has=D.posts&&D.posts.length;
+  showLoaded(!!has);
+  if(has){renderProfile();renderPosts();renderGroups();if(D.analysis)renderAnalysis();else doAnalyze()}
+  renderTracks();
+})();
+</script>
+</body></html>
